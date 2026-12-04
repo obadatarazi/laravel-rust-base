@@ -1,0 +1,22 @@
+# Clean URLs: /book-en serves book-en.html, and /book-en.html redirects to /book-en.
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+
+RewriteEngine On
+
+# Redirect direct .html requests to the clean address
+RewriteCond %{THE_REQUEST} \s/+[^?\s]*\.html[\s?] [NC]
+RewriteRule ^(.+)\.html$ $1 [R=301,L,NE]
+
+# Serve name.html when /name is requested and the file exists
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# Cache static assets for a week
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 7 days"
+  ExpiresByType application/manifest+json "access plus 1 day"
+</IfModule>
