@@ -1,0 +1,113 @@
+{
+    "language": {
+        "name": "English",
+        "direction": "ltr"
+    },
+    "errors": {
+        "bad_request": "Bad Request",
+        "unauthorized": "Unauthorized",
+        "forbidden": "Forbidden",
+        "not_found": "Not Found",
+        "method_not_allowed": "Method Not Allowed",
+        "conflict": "Conflict",
+        "payload_too_large": "Payload Too Large",
+        "unsupported_media_type": "Unsupported Media Type",
+        "unprocessable_entity": "Unprocessable Entity",
+        "too_many_requests": "Too Many Requests",
+        "server_error": "Server Error"
+    },
+    "auth": {
+        "unauthenticated": "Unauthenticated.",
+        "failed": "These credentials do not match our records.",
+        "only_admin": "Only admin users may use the admin API.",
+        "inactive": "This admin account is inactive.",
+        "forbidden": "You do not have permission to do this.",
+        "logged_out": "Logged out.",
+        "logged_out_everywhere": "Logged out of every session.",
+        "password_changed": "Password changed. Please log in again.",
+        "password_reset": "Password reset. Please log in again.",
+        "reset_sent": "If that email has an admin account, we have sent a reset message.",
+        "token": "This token is invalid or has expired.",
+        "two_factor": "The two-factor code is invalid.",
+        "two_factor_already": "Two-factor authentication is already enabled.",
+        "two_factor_missing": "Two-factor authentication is not enabled.",
+        "two_factor_enabled": "Two-factor authentication is enabled.",
+        "two_factor_disabled": "Two-factor authentication is disabled.",
+        "current_password": "The current password is incorrect.",
+        "reset_token": "This password reset token is invalid or has expired.",
+        "protected_role": "This role is protected and cannot be changed that way.",
+        "last_super_admin": "The last super admin cannot be removed.",
+        "permission_detached": "Permission detached.",
+        "role_removed": "Role removed."
+    },
+    "validation": {
+        "invalid": "The given data was invalid.",
+        "more_errors_one": " (and 1 more error)",
+        "more_errors": " (and :count more errors)",
+        "required": "The :attribute field is required.",
+        "max_length": "The :attribute field must not be greater than :max characters.",
+        "unique": "The :attribute has already been taken.",
+        "boolean": "The :attribute field must be true or false.",
+        "translation_locale": "The :attribute field has an unsupported language. Use: :values.",
+        "object": "The :attribute field must be an object.",
+        "email": "The :attribute field must be a valid email address.",
+        "password": "The password must be at least 12 characters."
+    },
+    "attributes": {
+        "title": "title",
+        "description": "description",
+        "publish": "publish",
+        "translations": "translations",
+        "ids": "ids",
+        "email": "email",
+        "password": "password"
+    },
+    "options": {
+        "locale": "Language",
+        "filters": {
+            "page": "Page",
+            "limit": "Items per page",
+            "sort": "Sort by",
+            "direction": "Sort direction",
+            "search": "Search",
+            "publish": "Publish status",
+            "is_admin": "Admin",
+            "active": "Active",
+            "code": "Code",
+            "role": "Role",
+            "section": "Section",
+            "name": "Name",
+            "email": "Email"
+        },
+        "sort": {
+            "id": "Id",
+            "created_at": "Created at",
+            "title": "Title",
+            "name": "Name",
+            "email": "Email",
+            "code": "Code",
+            "section": "Section"
+        },
+        "direction": {
+            "asc": "Ascending",
+            "desc": "Descending"
+        },
+        "publish": {
+            "true": "Published",
+            "false": "Drafts"
+        },
+        "notes": {
+            "website_published_only": "The website list only returns published examples.",
+            "search_translations": "Search also matches translations.",
+            "locale_is_header": "x-locale is a header, not a query filter."
+        },
+        "is_admin": {
+            "true": "Admins",
+            "false": "Non-admins"
+        },
+        "active": {
+            "true": "Active",
+            "false": "Inactive"
+        }
+    }
+}

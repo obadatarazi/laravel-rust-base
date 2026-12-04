@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Unlock API docs</title>
+</head>
+<body>
+    <h1>Unlock API docs</h1>
+    <p>This environment requires the shared <code>DOCS_TOKEN</code> to open <code>/docs</code> and <code>/openapi.json</code>. Swagger’s Authorize button is not this gate.</p>
+    <form method="post" action="/docs/unlock">
+        {{ csrf_field() }}
+        <label>
+            Docs token
+            <input type="password" name="token" required autocomplete="off">
+        </label>
+        <button type="submit">Open docs</button>
+    </form>
+    <p>You can also send the same value as the <code>x-docs-token</code> header.</p>
+</body>
+</html>

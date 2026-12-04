@@ -1,0 +1,57 @@
+/* Local-only extras for /docs. No CDN. Complements the vendored swagger-ui.css. */
+
+html, body {
+    margin: 0;
+    background: #fafafa;
+}
+
+.docs-intro {
+    max-width: 1460px;
+    margin: 0 auto;
+    padding: 20px 24px 8px;
+    font-family: sans-serif;
+    color: #3b4151;
+}
+
+.docs-intro h1 {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+}
+
+.docs-warning {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    background: #fff3cd;
+    border: 1px solid #ffe08a;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+.docs-intro ul {
+    margin: 0 0 8px;
+    padding-left: 1.2rem;
+    line-height: 1.5;
+}
+
+.docs-intro code {
+    font-size: 0.9em;
+}
+
+.docs-intro a {
+    color: #3b4151;
+}
+
+.filter-container {
+    position: relative;
+}
+
+.filter-hint {
+    margin: 0 20px 8px;
+    font-family: sans-serif;
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.swagger-ui .opblock-tag[data-tag="Options"] {
+    font-weight: 700;
+}

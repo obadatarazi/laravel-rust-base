@@ -1,0 +1,113 @@
+{
+    "language": {
+        "name": "العربية",
+        "direction": "rtl"
+    },
+    "errors": {
+        "bad_request": "طلب غير صالح",
+        "unauthorized": "غير مصادق",
+        "forbidden": "غير مصرح",
+        "not_found": "العنصر غير موجود",
+        "method_not_allowed": "الطريقة غير مسموح بها",
+        "conflict": "تعارض",
+        "payload_too_large": "حجم الطلب كبير جداً",
+        "unsupported_media_type": "نوع المحتوى غير مدعوم",
+        "unprocessable_entity": "تعذّرت معالجة الطلب",
+        "too_many_requests": "طلبات كثيرة جداً",
+        "server_error": "حدث خطأ من جانبنا. يرجى المحاولة مرة أخرى."
+    },
+    "auth": {
+        "unauthenticated": "غير مسجل الدخول.",
+        "failed": "بيانات الدخول هذه غير مطابقة لسجلاتنا.",
+        "only_admin": "واجهة الإدارة متاحة للمشرفين فقط.",
+        "inactive": "حساب المشرف هذا غير مفعّل.",
+        "forbidden": "ليس لديك صلاحية للقيام بهذا الإجراء.",
+        "logged_out": "تم تسجيل الخروج.",
+        "logged_out_everywhere": "تم تسجيل الخروج من كل الجلسات.",
+        "password_changed": "تم تغيير كلمة المرور. يرجى تسجيل الدخول مرة أخرى.",
+        "password_reset": "تم إعادة تعيين كلمة المرور. يرجى تسجيل الدخول مرة أخرى.",
+        "reset_sent": "إذا كان هذا البريد الإلكتروني يملك حساب مشرف، فقد أرسلنا رسالة إعادة التعيين.",
+        "token": "رمز Token هذا غير صالح أو انتهت صلاحيته.",
+        "two_factor": "رمز 2FA غير صالح.",
+        "two_factor_already": "المصادقة الثنائية (2FA) مفعّلة مسبقاً.",
+        "two_factor_missing": "المصادقة الثنائية (2FA) غير مفعّلة.",
+        "two_factor_enabled": "تم تفعيل المصادقة الثنائية (2FA).",
+        "two_factor_disabled": "تم إيقاف المصادقة الثنائية (2FA).",
+        "current_password": "كلمة المرور الحالية غير صحيحة.",
+        "reset_token": "رمز إعادة تعيين كلمة المرور غير صالح أو انتهت صلاحيته.",
+        "protected_role": "هذا الدور (Role) محمي ولا يمكن تغييره بهذه الطريقة.",
+        "last_super_admin": "لا يمكن إزالة آخر Super admin.",
+        "permission_detached": "تم فصل الصلاحية.",
+        "role_removed": "تم إزالة الدور (Role)."
+    },
+    "validation": {
+        "invalid": "البيانات المُرسلة غير صالحة.",
+        "more_errors_one": " (وخطأ واحد آخر)",
+        "more_errors": " (و:count أخطاء أخرى)",
+        "required": "حقل :attribute مطلوب.",
+        "max_length": "يجب ألا يزيد حقل :attribute عن :max حرفاً.",
+        "unique": "قيمة :attribute مستخدمة من قبل.",
+        "boolean": "يجب أن تكون قيمة :attribute صحيحة أو خاطئة.",
+        "translation_locale": "حقل :attribute يحتوي على لغة غير مدعومة. استخدم: :values.",
+        "object": "يجب أن يكون حقل :attribute كائناً.",
+        "email": "حقل :attribute يجب أن يكون بريدًا إلكترونيًا صالحًا.",
+        "password": "يجب أن تتكون كلمة المرور من 12 حرفاً على الأقل."
+    },
+    "attributes": {
+        "title": "العنوان",
+        "description": "الوصف",
+        "publish": "النشر",
+        "translations": "الترجمات",
+        "ids": "المعرّفات",
+        "email": "البريد الإلكتروني",
+        "password": "كلمة المرور"
+    },
+    "options": {
+        "locale": "اللغة",
+        "filters": {
+            "page": "الصفحة",
+            "limit": "عدد العناصر في الصفحة",
+            "sort": "ترتيب حسب",
+            "direction": "اتجاه الترتيب",
+            "search": "بحث",
+            "publish": "حالة النشر",
+            "is_admin": "مسؤول",
+            "active": "نشط",
+            "code": "الرمز",
+            "role": "الدور",
+            "section": "القسم",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني"
+        },
+        "sort": {
+            "id": "المعرّف",
+            "created_at": "تاريخ الإنشاء",
+            "title": "العنوان",
+            "name": "الاسم",
+            "email": "البريد الإلكتروني",
+            "code": "الرمز",
+            "section": "القسم"
+        },
+        "direction": {
+            "asc": "تصاعدي",
+            "desc": "تنازلي"
+        },
+        "publish": {
+            "true": "منشور",
+            "false": "مسودة"
+        },
+        "notes": {
+            "website_published_only": "قائمة الموقع تعرض الأمثلة المنشورة فقط.",
+            "search_translations": "البحث يشمل أيضاً الترجمات.",
+            "locale_is_header": "x-locale هو ترويسة وليس عامل تصفية في الاستعلام."
+        },
+        "is_admin": {
+            "true": "المسؤولون",
+            "false": "غير المسؤولين"
+        },
+        "active": {
+            "true": "نشط",
+            "false": "غير نشط"
+        }
+    }
+}

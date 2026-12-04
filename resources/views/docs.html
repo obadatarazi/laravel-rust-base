@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Laravel Rust Base API docs</title>
+    <link rel="icon" type="image/png" href="/vendor/swagger-ui/favicon-32x32.png">
+    <link rel="stylesheet" href="/vendor/swagger-ui/swagger-ui.css">
+    <link rel="stylesheet" href="/css/swagger-docs.css">
+</head>
+<body>
+    <header class="docs-intro">
+        <h1>Laravel Rust Base API</h1>
+        <p class="docs-warning">Do not expose <code>/docs</code> or <code>/openapi.json</code> on a public server. They are open in <code>local</code> and <code>testing</code> only when <code>DOCS_TOKEN</code> is unset. Elsewhere they stay off unless <code>DOCS_ENABLED=true</code> and <code>DOCS_TOKEN</code> is set; then open <a href="/docs/unlock"><code>/docs/unlock</code></a> or send <code>x-docs-token</code>. Swagger’s Authorize button is for trying APIs, not for protecting this page.</p>
+        <ul>
+            <li><strong>Filters</strong> — Call <a href="#/Options"><code>GET /api/options/examples</code></a> (website) or <code>GET /api/admin/options/examples</code> (admin, after Authorize). Those responses list every filter with its <code>type</code>, allowed values, and defaults. On this page, open a <strong>GET</strong> list or export operation and use the <strong>Parameters</strong> section (<code>page</code>, <code>limit</code>, <code>sort</code>, <code>direction</code>, <code>search</code>, and admin <code>publish</code>). The search box below only filters the operation list, not API data.</li>
+            <li><strong>Language</strong> — <code>x-locale</code> is a <em>header</em> (<code>en</code> or <code>ar</code>), not a query filter.</li>
+            <li><strong>Auth</strong> — Run <strong>Admin: Auth → Log in</strong>. If <code>data.twoFactorRequired</code> is true, finish with <strong>Complete 2FA challenge</strong> using <code>data.challengeToken</code> and a TOTP or recovery code, then Authorize with <code>data.token</code> (no <code>Bearer</code> prefix). Refresh with <code>data.refreshToken</code> when the access token expires. This browser keeps the Authorize value until you log out of Authorize or clear site data.</li>
+        </ul>
+    </header>
+    <div id="swagger-ui"></div>
+    <script src="/vendor/swagger-ui/swagger-ui-bundle.js"></script>
+    <script src="/js/swagger-init.js"></script>
+</body>
+</html>

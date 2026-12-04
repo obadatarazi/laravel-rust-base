@@ -1,0 +1,29 @@
+# Rust
+/target
+
+# Node and Vite
+/node_modules
+/.vite
+
+# Vite build output and dev server hot file
+/public/build
+/public/hot
+
+# Vite SSR bundle
+/bootstrap/ssr
+
+# Local environment
+.env
+/.cargo/config.local.toml
+
+# Private crate build output
+/crates/*/target
+
+# OS junk
+.DS_Store
+
+# SQLite databases (also ignored by storage/app/.gitignore)
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm

@@ -1,0 +1,12 @@
+[package]
+name = "api_openapi"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Private: builds an OpenAPI 3.1 document from API module declarations. No framework dependency."
+
+# Its own workspace root, so the app does not need a `[workspace]` (see README.md).
+[workspace]
+
+[dependencies]
+serde_json = "1"
