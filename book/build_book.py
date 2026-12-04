@@ -422,6 +422,12 @@ def build_html(chapters, lang="en"):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{T['title']}</title>
+<meta property="og:type" content="book">
+<meta property="og:title" content="{T['title']}">
+<meta property="og:image" content="https://cupcoding.com/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="icons/book.svg">
 <link rel="apple-touch-icon" href="icons/book-192.png">
 <link rel="manifest" href="{T['manifest']}">
