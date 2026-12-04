@@ -124,6 +124,7 @@ pub const LOGIN: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };
 
 pub const REFRESH: Body = Body {
@@ -137,6 +138,7 @@ pub const REFRESH: Body = Body {
         example: "<refresh token>",
     }],
     form: true,
+    multipart: false,
 };
 
 pub const CHANGE_PASSWORD: Body = Body {
@@ -166,6 +168,7 @@ pub const CHANGE_PASSWORD: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };
 
 pub const FORGOT_PASSWORD: Body = Body {
@@ -179,6 +182,7 @@ pub const FORGOT_PASSWORD: Body = Body {
         example: "admin@example.com",
     }],
     form: true,
+    multipart: false,
 };
 
 pub const RESET_PASSWORD: Body = Body {
@@ -215,6 +219,7 @@ pub const RESET_PASSWORD: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };
 
 pub const TWO_FACTOR_CHALLENGE: Body = Body {
@@ -244,6 +249,7 @@ pub const TWO_FACTOR_CHALLENGE: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };
 
 pub const CONFIRM_TWO_FACTOR: Body = Body {
@@ -257,6 +263,7 @@ pub const CONFIRM_TWO_FACTOR: Body = Body {
         example: "123456",
     }],
     form: true,
+    multipart: false,
 };
 
 pub const DISABLE_TWO_FACTOR: Body = Body {
@@ -286,6 +293,7 @@ pub const DISABLE_TWO_FACTOR: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };
 
 pub const REGENERATE_RECOVERY: Body = Body {
@@ -299,6 +307,7 @@ pub const REGENERATE_RECOVERY: Body = Body {
         example: "<current password>",
     }],
     form: true,
+    multipart: false,
 };
 
 pub const STORE_ROLE: Body = Body {
@@ -328,6 +337,7 @@ pub const STORE_ROLE: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };
 
 pub const UPDATE_ROLE: Body = Body {
@@ -350,6 +360,7 @@ pub const UPDATE_ROLE: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };
 
 pub const SYNC_ROLE_PERMISSIONS: Body = Body {
@@ -363,6 +374,7 @@ pub const SYNC_ROLE_PERMISSIONS: Body = Body {
         example: r#"["PERMISSION_SHOW_EXAMPLE"]"#,
     }],
     form: true,
+    multipart: false,
 };
 
 pub const ROLE_PERMISSION: Body = Body {
@@ -376,6 +388,7 @@ pub const ROLE_PERMISSION: Body = Body {
         example: "PERMISSION_SHOW_EXAMPLE",
     }],
     form: true,
+    multipart: false,
 };
 
 pub const STORE_ADMIN_USER: Body = Body {
@@ -433,6 +446,7 @@ pub const STORE_ADMIN_USER: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };
 
 pub const UPDATE_ADMIN_USER: Body = Body {
@@ -469,6 +483,7 @@ pub const UPDATE_ADMIN_USER: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };
 
 pub const ASSIGN_ROLES: Body = Body {
@@ -491,4 +506,5 @@ pub const ASSIGN_ROLES: Body = Body {
         },
     ],
     form: true,
+    multipart: false,
 };

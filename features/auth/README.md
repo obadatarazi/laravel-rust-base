@@ -85,14 +85,24 @@ and permission checks above still apply. Turn it on in your own `.env` to use th
 
 ## First admin (no password in the repo)
 
+On a fresh clone, prefer the install wizard (APP_KEY → migrate → admin credentials):
+
+```sh
+laravel install
+# or with flags: laravel install --email you@example.com --name "Your Name"
+```
+
+It asks to generate `APP_KEY` when empty, runs migrations, can set `ADMIN_API_ENABLED=true`,
+then prompts for email / name / password (hidden, at least 12 characters, twice). Same admin
+creation path as:
+
 ```sh
 laravel migrate
 laravel admin:create --email you@example.com --name "Your Name"
-# asks for the password twice (hidden, at least 12 characters)
 ```
 
-It creates the user (or, after you confirm, resets the password of an existing one), sets
-`is_admin` + `active`, and gives the `SUPER_ADMIN` role. Nothing is seeded with a password;
+Either path creates the user (or, after you confirm, resets the password of an existing one),
+sets `is_admin` + `active`, and gives the `SUPER_ADMIN` role. Nothing is seeded with a password;
 the scaffold's `Test User` from `laravel db:seed` is not an admin.
 
 ```sh

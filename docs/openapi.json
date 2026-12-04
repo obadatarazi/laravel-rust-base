@@ -3545,7 +3545,7 @@
           "Admin: Examples"
         ],
         "summary": "Create one example",
-        "description": "Returns the created record (Details group). Saves `translations` in the same transaction. Emails `ADMIN_NOTIFICATION_EMAIL` when it is set. Validation messages follow `x-locale`.\n\nAdmin API: access token from login, refresh, or the 2FA challenge (401 without), active admin + permission (403 without); 403 for everything while `ADMIN_API_ENABLED` is not `true`. Requires permission `PERMISSION_CREATE_EXAMPLE` (any of: MANAGE_EXAMPLE, PERMISSION_CREATE_EXAMPLE); 403 without it.",
+        "description": "Returns the created record (Details group). Saves `translations` in the same transaction. Optional `image` (multipart) is stored on the `public` disk under `examples/`. Emails `ADMIN_NOTIFICATION_EMAIL` when it is set. Validation messages follow `x-locale`.\n\nAdmin API: access token from login, refresh, or the 2FA challenge (401 without), active admin + permission (403 without); 403 for everything while `ADMIN_API_ENABLED` is not `true`. Requires permission `PERMISSION_CREATE_EXAMPLE` (any of: MANAGE_EXAMPLE, PERMISSION_CREATE_EXAMPLE); 403 without it.",
         "operationId": "admin.examples.store",
         "security": [
           {
@@ -3566,6 +3566,11 @@
               }
             },
             "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/StoreExampleRequest"
+              }
+            },
+            "multipart/form-data": {
               "schema": {
                 "$ref": "#/components/schemas/StoreExampleRequest"
               }
@@ -3696,7 +3701,7 @@
           "Admin: Examples"
         ],
         "summary": "Update one example",
-        "description": "Send only the fields to change; `PUT` and `PATCH` behave the same. Validation messages follow `x-locale`.\n\nAdmin API: access token from login, refresh, or the 2FA challenge (401 without), active admin + permission (403 without); 403 for everything while `ADMIN_API_ENABLED` is not `true`. Requires permission `PERMISSION_UPDATE_EXAMPLE` (any of: MANAGE_EXAMPLE, PERMISSION_UPDATE_EXAMPLE); 403 without it.",
+        "description": "Send only the fields to change; `PUT` and `PATCH` behave the same. Optional `image` replaces the cover; `removeImage: true` clears it. Validation messages follow `x-locale`.\n\nAdmin API: access token from login, refresh, or the 2FA challenge (401 without), active admin + permission (403 without); 403 for everything while `ADMIN_API_ENABLED` is not `true`. Requires permission `PERMISSION_UPDATE_EXAMPLE` (any of: MANAGE_EXAMPLE, PERMISSION_UPDATE_EXAMPLE); 403 without it.",
         "operationId": "admin.examples.update",
         "security": [
           {
@@ -3727,6 +3732,11 @@
               }
             },
             "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateExampleRequest"
+              }
+            },
+            "multipart/form-data": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateExampleRequest"
               }
@@ -3788,7 +3798,7 @@
           "Admin: Examples"
         ],
         "summary": "Update one example",
-        "description": "Send only the fields to change; `PUT` and `PATCH` behave the same. Validation messages follow `x-locale`.\n\nAdmin API: access token from login, refresh, or the 2FA challenge (401 without), active admin + permission (403 without); 403 for everything while `ADMIN_API_ENABLED` is not `true`. Requires permission `PERMISSION_UPDATE_EXAMPLE` (any of: MANAGE_EXAMPLE, PERMISSION_UPDATE_EXAMPLE); 403 without it.",
+        "description": "Send only the fields to change; `PUT` and `PATCH` behave the same. Optional `image` replaces the cover; `removeImage: true` clears it. Validation messages follow `x-locale`.\n\nAdmin API: access token from login, refresh, or the 2FA challenge (401 without), active admin + permission (403 without); 403 for everything while `ADMIN_API_ENABLED` is not `true`. Requires permission `PERMISSION_UPDATE_EXAMPLE` (any of: MANAGE_EXAMPLE, PERMISSION_UPDATE_EXAMPLE); 403 without it.",
         "operationId": "admin.examples.update.patch",
         "security": [
           {
@@ -3819,6 +3829,11 @@
               }
             },
             "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateExampleRequest"
+              }
+            },
+            "multipart/form-data": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateExampleRequest"
               }
@@ -5751,6 +5766,7 @@
           "title",
           "slug",
           "locale",
+          "imageUrl",
           "createdAt",
           "updatedAt"
         ],
@@ -5774,6 +5790,13 @@
               "ar"
             ],
             "example": "ar"
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "/storage/examples/abc.png"
           },
           "createdAt": {
             "type": "string",
@@ -5848,6 +5871,7 @@
           "title",
           "slug",
           "locale",
+          "imageUrl",
           "description"
         ],
         "properties": {
@@ -5870,6 +5894,13 @@
               "ar"
             ],
             "example": "ar"
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "/storage/examples/abc.png"
           },
           "description": {
             "type": [
@@ -5905,12 +5936,14 @@
       },
       "ExampleList": {
         "type": "object",
-        "description": "An example as the admin API returns it. `title`/`description` are the default language (en); Details adds `translations` (every other language), whatever `x-locale` says. List group.",
+        "description": "An example as the admin API returns it. `title`/`description` are the default language (en); Details adds `translations` (every other language), whatever `x-locale` says. Optional `imagePath` / `imageUrl` come from the `public` disk. List group.",
         "required": [
           "id",
           "title",
           "slug",
           "publish",
+          "imagePath",
+          "imageUrl",
           "createdAt"
         ],
         "properties": {
@@ -5929,6 +5962,20 @@
           "publish": {
             "type": "boolean",
             "example": true
+          },
+          "imagePath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "examples/abc.png"
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "/storage/examples/abc.png"
           },
           "createdAt": {
             "type": "string",
@@ -5992,12 +6039,14 @@
       },
       "ExampleDetails": {
         "type": "object",
-        "description": "An example as the admin API returns it. `title`/`description` are the default language (en); Details adds `translations` (every other language), whatever `x-locale` says. Details group.",
+        "description": "An example as the admin API returns it. `title`/`description` are the default language (en); Details adds `translations` (every other language), whatever `x-locale` says. Optional `imagePath` / `imageUrl` come from the `public` disk. Details group.",
         "required": [
           "id",
           "title",
           "slug",
           "publish",
+          "imagePath",
+          "imageUrl",
           "description",
           "translations",
           "createdAt",
@@ -6019,6 +6068,20 @@
           "publish": {
             "type": "boolean",
             "example": true
+          },
+          "imagePath": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "examples/abc.png"
+          },
+          "imageUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "/storage/examples/abc.png"
           },
           "description": {
             "type": [
@@ -6073,7 +6136,7 @@
       },
       "StoreExampleRequest": {
         "type": "object",
-        "description": "Create an example. The slug is made from the title. Unknown fields are ignored (not rejected).",
+        "description": "Create an example. The slug is made from the title. Send JSON without a file, or multipart/form-data when uploading `image`. Unknown fields are ignored (not rejected).",
         "required": [
           "title"
         ],
@@ -6096,6 +6159,12 @@
             "example": true,
             "description": "boolean; default false"
           },
+          "image": {
+            "type": "string",
+            "format": "binary",
+            "example": "cover.png",
+            "description": "image (jpeg/png/gif/bmp/webp), max 2048 KB; use multipart/form-data"
+          },
           "translations": {
             "type": "object",
             "example": {
@@ -6110,7 +6179,7 @@
       },
       "UpdateExampleRequest": {
         "type": "object",
-        "description": "Change an example. Send only the fields to change; a new title also changes the slug. Unknown fields are ignored (not rejected).",
+        "description": "Change an example. Send only the fields to change; a new title also changes the slug. Use multipart/form-data when uploading `image`. Unknown fields are ignored (not rejected).",
         "required": [],
         "properties": {
           "title": {
@@ -6130,6 +6199,17 @@
             "type": "boolean",
             "example": false,
             "description": "boolean"
+          },
+          "image": {
+            "type": "string",
+            "format": "binary",
+            "example": "cover.png",
+            "description": "image (jpeg/png/gif/bmp/webp), max 2048 KB; replaces the current file"
+          },
+          "removeImage": {
+            "type": "boolean",
+            "example": true,
+            "description": "boolean; clears the image when true and no new `image` is sent"
           },
           "translations": {
             "type": "object",

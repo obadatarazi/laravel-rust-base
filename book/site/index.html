@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome · Rust and Laravel for Rust</title>
+<link rel="icon" type="image/svg+xml" href="icons/lesson.svg">
+<link rel="apple-touch-icon" href="icons/lesson-192.png">
+<meta name="theme-color" content="#c8552a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17191e;--paper:#faf8f3;--card:#fff;--line:#e6e1d6;--accent:#c8552a;--mute:#6b6f78}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Tajawal",system-ui,sans-serif;background:radial-gradient(1200px 500px at 10% -10%,#fde9dc 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#e3f4ec 0%,transparent 55%),var(--paper);color:var(--ink);min-height:100vh;display:flex;flex-direction:column}
+main{flex:1;max-width:980px;width:100%;margin:0 auto;padding:64px 22px 40px}
+.hello{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(38px,6vw,64px);line-height:1.12;margin:0 0 14px;font-weight:900;text-wrap:balance}
+.lead{font-size:20px;color:var(--mute);max-width:60ch;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+a.card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;position:relative;overflow:hidden}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(23,25,30,.35);border-color:var(--accent);outline:none}
+a.card img{width:64px;height:64px;border-radius:16px}
+a.card h2{font-size:24px;margin:4px 0 0;font-weight:900}
+a.card p{margin:0;color:var(--mute);font-size:17px;line-height:1.6}
+a.card .go{margin-top:auto;font-weight:700;color:var(--accent)}
+a.card .go::after{content:" →";transition:margin .2s}
+a.card:hover .go::after{margin-inline-start:6px}
+.tag{position:absolute;top:16px;inset-inline-end:16px;font-size:12px;font-weight:700;background:#fbe9df;color:#8a3416;border-radius:99px;padding:3px 10px}
+.tip{margin-top:30px;background:#fff;border:1px dashed #cfc9bb;border-radius:16px;padding:18px 20px;color:var(--mute)}
+.tip b{color:var(--ink)}
+footer{padding:26px 22px 40px;text-align:center;color:var(--mute);font-size:16px;display:flex;flex-direction:column;gap:10px;align-items:center}
+footer a{color:var(--ink);font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}
+.links a{border-bottom:none;color:var(--accent)}
+.links a:hover{text-decoration:underline}
+.powered{display:inline-flex;align-items:center;gap:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p class="hello">Welcome 👋</p>
+  <h1>Learn Rust, then build a real API with Laravel for Rust.</h1>
+  <p class="lead">Start with a hands-on, bilingual lesson, or read the full book from zero to hero. Everything runs in your browser, and your progress stays on this device.</p>
+
+  <div class="grid">
+    <a class="card" href="lesson-rust.html">
+      <span class="tag">Interactive</span>
+      <img src="icons/lesson.svg" alt="">
+      <h2>Interactive lesson</h2>
+      <p>Try every example live: variables, ownership, borrowing, iterators, threads and the project workflow. Arabic.</p>
+      <span class="go">Start learning</span>
+    </a>
+    <a class="card" href="book-en.html">
+      <span class="tag">Book</span>
+      <img src="icons/book.svg" alt="">
+      <h2>From Zero to Hero</h2>
+      <p>The full English book: Rust in 10 chapters, Laravel for Rust in 9, plus cheat sheets and a project guide.</p>
+      <span class="go">Open the book</span>
+    </a>
+    <a class="card" href="book-ar.html">
+      <span class="tag">العربية</span>
+      <img src="icons/book.svg" alt="">
+      <h2>من الصفر إلى الاحتراف</h2>
+      <p>الكتاب كاملاً بالعربية: لغة Rust في عشرة فصول، وLaravel for Rust في تسعة فصول، مع الملاحق.</p>
+      <span class="go">افتح الكتاب</span>
+    </a>
+  </div>
+
+  <div class="tip">
+    <b>Tip:</b> install any of these as an app. In Chrome or Edge, open the page and choose <b>Install page as app</b> from the browser menu. It then opens in its own window with its own icon.
+  </div>
+</main>
+
+<footer>
+  <div class="links">
+    <a href="https://github.com/obadatarazi/laravel-rust-base" target="_blank" rel="noopener">GitHub repo: laravel-rust-base</a>
+  </div>
+  <div class="powered">
+    Powered by <a href="https://cupcoding.com/" target="_blank" rel="noopener" aria-label="CupCoding"><img src="icons/cupcoding-logo.png" alt="CupCoding" style="height:26px;width:auto;vertical-align:middle;border:0"></a>
+  </div>
+</footer>
+</body>
+</html>

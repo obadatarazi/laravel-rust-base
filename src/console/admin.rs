@@ -7,8 +7,8 @@ use laravel::model::{create, update};
 use crate::actions::admin_auth;
 use crate::models::User;
 
-/// Shortest password `admin:create` accepts.
-const MIN_PASSWORD_LENGTH: usize = 12;
+/// Shortest password `admin:create` / `install` accepts.
+pub(crate) const MIN_PASSWORD_LENGTH: usize = 12;
 
 /// Create a super admin for /api/admin (or promote an existing user). Asks for the password.
 #[command("admin:create")]
@@ -20,6 +20,15 @@ pub async fn create_admin(
     #[arg(long)]
     name: Option<String>,
     console: &mut Console,
+) -> laravel::Result<()> {
+    create_super_admin(console, email, name).await
+}
+
+/// Interactive first-admin (or promote) flow shared by `admin:create` and `install`.
+pub(crate) async fn create_super_admin(
+    console: &mut Console,
+    email: Option<String>,
+    name: Option<String>,
 ) -> laravel::Result<()> {
     let email = match email {
         Some(email) => email,

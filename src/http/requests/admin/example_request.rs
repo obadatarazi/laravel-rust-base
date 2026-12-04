@@ -1,5 +1,6 @@
 use std::collections::BTreeMap;
 
+use laravel::http::UploadedFile;
 use laravel::validation::Sometimes;
 
 use crate::models::Example;
@@ -15,6 +16,8 @@ use crate::models::Example;
 ///
 /// `#[validate(anyone)]` is required by Laravel. Who may reach the route is decided by the
 /// admin middleware in `src/routes/api.rs`, not here.
+///
+/// Send JSON without a file, or `multipart/form-data` when uploading `image`.
 #[laravel::input(fills = Example)]
 #[validate(anyone)]
 #[serde(rename_all = "camelCase")]
@@ -29,6 +32,13 @@ pub struct StoreExampleRequest {
     pub description: Option<String>,
     #[validate(invalid = "validation.boolean")]
     pub publish: Sometimes<bool>,
+    /// Optional cover image on the `public` disk under `examples/`.
+    #[fill(skip)]
+    #[validate(
+        image.message("validation.image"),
+        max_kilobytes(2048).message("validation.max_kilobytes|max=:max"),
+    )]
+    pub image: Option<UploadedFile>,
     /// Other languages, AromaCare's `TranslationFormRequest`: `{ "ar": { "title": "..." } }`.
     /// The keys must be `crate::i18n::Locale::translatable()` codes (checked again in the action).
     #[fill(skip)]
@@ -56,6 +66,16 @@ pub struct UpdateExampleRequest {
     pub description: Sometimes<Option<String>>,
     #[validate(invalid = "validation.boolean")]
     pub publish: Sometimes<bool>,
+    #[fill(skip)]
+    #[validate(
+        image.message("validation.image"),
+        max_kilobytes(2048).message("validation.max_kilobytes|max=:max"),
+    )]
+    pub image: Option<UploadedFile>,
+    /// Clear the stored image without uploading a new one.
+    #[fill(skip)]
+    #[validate(invalid = "validation.boolean")]
+    pub remove_image: Sometimes<bool>,
     /// Languages to change: a value replaces that language, `null` removes it, and languages
     /// left out are kept.
     #[fill(skip)]

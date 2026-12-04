@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تعلّم Rust بالتفاعل</title>
+<link rel="icon" type="image/svg+xml" href="icons/lesson.svg">
+<link rel="apple-touch-icon" href="icons/lesson-192.png">
+<link rel="manifest" href="lesson-rust.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16181d; --paper:#f7f5f0; --card:#ffffff; --line:#e4e0d6;
+  --accent:#c8552a; --accent-2:#2f6f8f; --ok:#2d7a4f; --err:#b83232; --mute:#6a6e78;
+  --code:#1d2027; --code-ink:#e7e4dc;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:18px;line-height:1.85}
+html{scrollbar-width:thin;scrollbar-color:var(--line) var(--paper)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:99px;border:3px solid var(--paper)}
+::-webkit-scrollbar-thumb:hover{background:var(--mute)}
+.unwind{position:fixed;bottom:22px;inset-inline-end:22px;z-index:50;width:60px;height:60px;border-radius:50%;background:#f39c2e;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(243,156,46,.7);transition:transform .2s ease}
+.unwind:hover,.unwind:focus-visible{transform:translateY(-3px) scale(1.05)}
+.unwind svg{width:30px;height:30px;stroke:#1d1d1d;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.unwind span{position:absolute;inset-inline-end:72px;top:50%;white-space:nowrap;background:#fff;color:#1d1d1d;font-size:14px;font-weight:700;padding:8px 14px;border-radius:99px;box-shadow:0 8px 20px -10px rgba(0,0,0,.35);opacity:0;transform:translate(8px,-50%);pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.unwind:hover span,.unwind:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media (prefers-reduced-motion:reduce){.unwind{transition:none}}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header.hero{padding:40px 0 20px}
+header.hero h1{font-size:44px;font-weight:900;margin:0 0 6px;text-wrap:balance}
+header.hero p{margin:0;color:var(--mute);max-width:70ch}
+.progress{margin-top:18px;background:var(--line);height:10px;border-radius:99px;overflow:hidden}
+#prog{height:100%;width:0;background:var(--accent);transition:width .3s}
+.progtxt{font-size:14px;color:var(--mute);margin-top:6px}
+nav.toc{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin:0 -16px;padding:10px 16px;overflow-x:auto;white-space:nowrap}
+nav.toc a{color:var(--ink);text-decoration:none;display:inline-block;padding:4px 10px;border-radius:99px;font-size:15px;margin-inline-end:4px}
+nav.toc a:hover,nav.toc a:focus-visible{background:#fff;border:1px solid var(--line)}
+section.ch{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 34px;margin:22px 0;scroll-margin-top:70px}
+section.ch h2{font-size:30px;font-weight:900;margin:0 0 4px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 14px}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+h3{font-size:21px;margin:22px 0 6px}
+p{margin:8px 0}
+pre{background:var(--code);color:var(--code-ink);direction:ltr;text-align:left;padding:14px 16px;border-radius:12px;overflow-x:auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;line-height:1.65;margin:10px 0}
+pre .c{color:#7d8590}
+pre .k{color:#ff9e6b}
+pre .s{color:#a6d189}
+pre .hl{background:rgba(200,85,42,.22);display:inline-block;width:100%}
+pre .dim{opacity:.35}
+.try{border:1px dashed #cfc9bb;border-radius:14px;padding:16px;margin:16px 0;background:#fcfbf8}
+.try-title{font-weight:700;color:var(--accent);margin-bottom:6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.btn{font:inherit;font-size:16px;padding:7px 14px;border-radius:10px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn:hover{background:#f1efe9}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=number],input[type=text],select{font:inherit;padding:6px 10px;border:1px solid #cfc9bb;border-radius:10px;background:#fff;color:var(--ink);min-width:110px}
+label.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer;padding:4px 2px}
+.out{direction:ltr;text-align:left;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;background:#eef6f1;border-inline-start:5px solid var(--ok);padding:10px 12px;border-radius:10px;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+.out.err{background:#fbeeee;border-color:var(--err);color:#7a1d1d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr} header.hero h1{font-size:34px} section.ch{padding:18px}}
+.box{border:2px solid var(--line);border-radius:14px;padding:14px;min-height:96px;background:#fff}
+.box .name{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--mute)}
+.box .val{font-family:"JetBrains Mono",monospace;font-size:17px;margin-top:6px;direction:ltr}
+.box.owned{border-color:var(--ok);background:#effaf3}
+.box.moved{border-color:var(--mute);background:repeating-linear-gradient(45deg,#f2f2f2 0 8px,#fff 8px 16px);color:var(--mute)}
+.box.moved .val{text-decoration:line-through}
+.box.none{border-style:dashed;color:var(--mute)}
+.chip{display:inline-block;padding:4px 12px;border-radius:99px;margin:3px;font-family:"JetBrains Mono",monospace;font-size:14px;direction:ltr}
+.chip.s{background:#e6f0f6;color:#1f4d66}
+.chip.m{background:#fbe9df;color:#8a3416}
+.tip{border-inline-start:5px solid var(--accent);background:#fdf5f0;padding:10px 14px;border-radius:10px;margin:12px 0}
+.tip b{color:var(--accent)}
+.note{color:var(--mute);font-size:16px}
+.pill{display:inline-block;font-size:14px;padding:2px 10px;border-radius:99px;background:#efece4;color:#4a4e57;margin-inline-start:6px;vertical-align:middle}
+.quiz-q{border-top:1px solid var(--line);padding:14px 0}
+.quiz-q:first-child{border-top:0}
+.quiz-q .opts label{display:block;padding:4px 0;cursor:pointer}
+.res{font-weight:700;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+th{color:var(--mute);font-weight:700}
+td.en{direction:ltr;text-align:left}
+.match-arm{display:block;padding:0 4px;border-radius:4px}
+.match-arm.on{background:rgba(200,85,42,.28)}
+.checklist-label{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--ok);cursor:pointer;margin-top:12px}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:20px;height:20px;flex:none;margin:0;border:2px solid var(--ok);border-radius:6px;background:#fff;cursor:pointer;display:inline-grid;place-content:center;transition:background .15s}
+input[type=checkbox]::before{content:"";width:10px;height:10px;transform:scale(0);transition:transform .15s;clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0%,43% 62%);background:#fff}
+input[type=checkbox]:checked{background:var(--ok)}
+input[type=checkbox]:checked::before{transform:scale(1)}
+input[type=checkbox]:focus-visible{outline:3px solid #cfe9dc;outline-offset:2px}
+footer{color:var(--mute);font-size:15px;padding:24px 0 40px;text-align:center}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+nav.toc a.on{background:#fff;border:1px solid var(--line);color:var(--accent);font-weight:700}
+.toc-title{display:none}
+.cmd{color:#0f766e;font-weight:700}
+.v-create{color:#2d7a4f;font-weight:700}
+.v-delete{color:#b83232;font-weight:700}
+.v-run{color:#2f6f8f;font-weight:700}
+.v-test{color:#6b46c1;font-weight:700}
+.v-build{color:#b7791f;font-weight:700}
+.v-other{color:#4a4e57;font-weight:700}
+.t-name{color:#8a3416;font-weight:700}
+.t-flag{color:#5b6b7a;font-style:italic}
+pre .cmd{color:#5eead4}
+pre .v-create{color:#86efac}
+pre .v-delete{color:#fca5a5}
+pre .v-run{color:#93c5fd}
+pre .v-test{color:#c4b5fd}
+pre .v-build{color:#fcd34d}
+pre .v-other{color:#cbd5e1}
+pre .t-name{color:#ffcfb3}
+pre .t-flag{color:#cbd5e1}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;direction:ltr}
+.legend span.lbl{font-family:Tajawal,system-ui,sans-serif;color:var(--mute);font-size:14px;direction:rtl}
+details.step{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fcfbf8}
+details.step summary{cursor:pointer;font-weight:700}
+@media (min-width:800px){
+  .wrap{max-width:860px;margin:0 320px 0 auto;padding:34px 28px 80px}
+  nav.toc{position:fixed;top:0;right:0;bottom:0;left:auto;width:300px;min-width:300px;margin:0;padding:20px 16px;background:#fff;border-bottom:0;border-left:1px solid var(--line);overflow-x:hidden;overflow-y:auto;white-space:normal;display:flex;flex-direction:column;gap:4px;z-index:10}
+  .toc-title{display:block;font-weight:900;font-size:18px;margin:0 6px 8px}
+  nav.toc a{display:block;padding:9px 12px;font-size:16px;margin:0;border:1px solid transparent;border-radius:10px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>تعلّم Rust بالتفاعل</h1>
+  <p>Rust لغة برمجة تركّز على <b>السرعة</b> و<b>الأمان</b> من غير Garbage Collector. هذه الصفحة تشرح الأساسيات خطوة بخطوة، والمفاهيم الأساسية تظهر بالإنجليزي كما هي في الكود، والشرح بالعربي. جرّب كل لوحة "جرّب بنفسك" وشوف النتيجة.</p>
+  <div class="progress" aria-hidden="true"><div id="prog"></div></div>
+  <div class="progtxt">التقدم: <span id="progtxt">0 / 0</span></div>
+</header>
+
+<nav class="toc" aria-label="الفهرس">
+  <div class="toc-title">الفهرس</div>
+  <a href="#ch0">التثبيت</a>
+  <a href="#ch1">المتغيرات</a>
+  <a href="#ch2">الأنواع</a>
+  <a href="#ch3">Ownership</a>
+  <a href="#ch4">Borrowing</a>
+  <a href="#ch5">struct / enum</a>
+  <a href="#ch6">Option / Result</a>
+  <a href="#ch7">Iterators</a>
+  <a href="#ch8">Traits</a>
+  <a href="#ch10">Lifetimes</a>
+  <a href="#ch11">Threads</a>
+  <a href="#ch12">هيكل المشروع</a>
+  <a href="#ch9">اختبر نفسك</a>
+  <a href="#gloss">القاموس</a>
+</nav>
+
+<!-- 0 -->
+<section class="ch" id="ch0">
+  <h2>0. التثبيت وأول برنامج</h2>
+  <p class="sub">Install and Hello World</p>
+  <p>ثبّت Rust من <a href="https://rustup.rs" class="en">rustup.rs</a>. بعدها تستخدم الأداة <span class="en">cargo</span> وهي المدير الرسمي للمشاريع: تنشئ المشروع، تبنيه، وتشغّله.</p>
+  <pre><span class="c"># create a new project / ينشئ مشروع جديد</span>
+<span class="cmd">cargo</span> <span class="v-create">new</span> <span class="t-name">hello</span>
+cd hello
+<span class="c"># build and run / يبني المشروع ويشغّله</span>
+<span class="cmd">cargo</span> <span class="v-run">run</span></pre>
+  <div class="legend" aria-label="ألوان الأوامر">
+    <span><span class="cmd">cargo</span> <span class="lbl">اسم الأداة</span></span>
+    <span><span class="v-create">new / make</span> <span class="lbl">إنشاء</span></span>
+    <span><span class="v-delete">clean</span> <span class="lbl">حذف</span></span>
+    <span><span class="v-run">run / migrate</span> <span class="lbl">تشغيل</span></span>
+    <span><span class="v-test">test</span> <span class="lbl">اختبار</span></span>
+    <span><span class="v-build">build / generate</span> <span class="lbl">بناء</span></span>
+    <span><span class="t-name">hello</span> <span class="lbl">اسم المشروع</span></span>
+    <span><span class="t-flag">--release</span> <span class="lbl">خيار</span></span>
+  </div>
+  <p>ملف <span class="en">src/main.rs</span> يبدأ بالدالة الرئيسية <span class="en">main</span>:</p>
+  <pre><span class="k">fn</span> <span>main</span>() {
+    <span>println!</span>(<span class="s">"Hello, world!"</span>);
+}</pre>
+  <div class="tip"><b>ملاحظة:</b> <span class="en">println!</span> ماكرو (macro) لأن فيه <span class="en">!</span> في آخره. الماكرو يشبه الدالة لكن يكتب كود أثناء الترجمة.</div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch0"> أنهيت هذا القسم</label>
+</section>
+
+<!-- 1 -->
+<section class="ch" id="ch1">
+  <h2>1. المتغيرات: let و mut</h2>
+  <p class="sub">Variables, <span class="en">let</span>, <span class="en">mut</span>, shadowing</p>
+  <p>في Rust المتغير <b>ثابت افتراضياً</b>. إذا تبي تغيّر قيمته لازم تكتب <span class="en">mut</span>.</p>
+  <pre><span class="k">fn</span> <span>main</span>() {
+    <span class="k">let</span> name = <span class="s">"Rust"</span>;   <span class="c">// immutable / ثابت</span>
+    <span id="l-count"></span>
+    count <span class="k">+=</span> <span>1</span>;
+    <span>println!</span>(<span class="s">"Hello, {name}! count = {count}"</span>);
+}</pre>
+  <div class="try">
+    <div class="try-title">جرّب بنفسك</div>
+    <div class="ctl">
+      <label class="chk"><input type="checkbox" id="mut" checked> أضف <span class="en">mut</span> إلى <span class="en">count</span></label>
+    </div>
+    <div id="out1" class="out"></div>
+    <p class="note">شيل <span class="en">mut</span> وشوف رسالة المترجم. الترجمة تمنعك من تغيير شي ما أعلنت إنه قابل للتغيير.</p>
+  </div>
+  <h3>Shadowing</h3>
+  <p>تقدر تعيد تعريف متغير بنفس الاسم. هذا يسمى <span class="en">shadowing</span> ويختلف عن <span class="en">mut</span> لأنه يُنشئ متغيراً جديداً:</p>
+  <pre><span class="k">let</span> x = <span>5</span>;
+<span class="k">let</span> x = x + <span>1</span>;   <span class="c">// new x = 6 / x جديد</span>
+<span class="k">let</span> x = <span class="s">"six"</span>;  <span class="c">// نوع جديد مسموح مع shadowing</span></pre>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch1"> فهمت let و mut</label>
+</section>
+
+<!-- 2 -->
+<section class="ch" id="ch2">
+  <h2>2. الأنواع Types</h2>
+  <p class="sub">Integers, floats, bool, char, tuples, arrays</p>
+  <p>Rust نوعها ثابت وتعرفه وقت الترجمة. أهم الأنواع: <span class="en">i32</span> و <span class="en">u8</span> للأرقام الصحيحة، <span class="en">f64</span> للكسور، <span class="en">bool</span>، <span class="en">char</span>، و <span class="en">String</span> للنصوص.</p>
+  <table>
+    <tr><th>Type</th><th>الوصف</th><th>مثال</th></tr>
+    <tr><td class="en">i32 / u32</td><td>صحيح بإشارة / بدون إشارة (32 بت)</td><td class="en">let a: i32 = -7;</td></tr>
+    <tr><td class="en">u8 / i8</td><td>8 بت</td><td class="en">let b: u8 = 255;</td></tr>
+    <tr><td class="en">f64</td><td>رقم عشري</td><td class="en">let c: f64 = 3.14;</td></tr>
+    <tr><td class="en">bool</td><td>صح أو خطأ</td><td class="en">let ok: bool = true;</td></tr>
+    <tr><td class="en">char</td><td>حرف واحد Unicode</td><td class="en">let ch: char = 'ع';</td></tr>
+    <tr><td class="en">(T, U)</td><td>tuple: مجموعة قيم بأنواع مختلفة</td><td class="en">let t = (1, "x");</td></tr>
+    <tr><td class="en">[T; N]</td><td>array بحجم ثابت</td><td class="en">let a = [1, 2, 3];</td></tr>
+  </table>
+  <div class="try">
+    <div class="try-title">جرّب: هل الرقم يدخل في النوع؟</div>
+    <div class="ctl">
+      <select id="ty">
+        <option value="u8">u8 (0 .. 255)</option>
+        <option value="i8">i8 (-128 .. 127)</option>
+        <option value="u32">u32 (0 .. 4294967295)</option>
+        <option value="i32">i32</option>
+      </select>
+      <input type="number" id="val" value="300" aria-label="القيمة">
+    </div>
+    <div class="en note" id="ty-range"></div>
+    <pre id="ty-code"></pre>
+    <div id="out2" class="out"></div>
+    <p class="note">الترجمة ترفض القيمة إذا كانت لقيمة ثابتة خارج النطاق. أما إذا جت القيمة وقت التشغيل وتجاوزت النطاق، ففي وضع <span class="en">debug</span> البرنامج يتوقف بـ <span class="en">panic</span>، وفي <span class="en">release</span> يلف على القيمة.</p>
+  </div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch2"> فهمت الأنواع الأساسية</label>
+</section>
+
+<!-- 3 -->
+<section class="ch" id="ch3">
+  <h2>3. الملكية Ownership</h2>
+  <p class="sub">أهم فكرة في Rust</p>
+  <p>كل قيمة لها <b>مالك واحد</b> فقط. لما تنقل القيمة لمتغير ثاني، المالك يتغيّر (<span class="en">move</span>) والمتغير القديم يصير غير صالح. هذا يمنع تحرير الذاكرة مرتين بدون Garbage Collector.</p>
+  <pre><span class="k">let</span> s1 = <span>String</span>::<span>from</span>(<span class="s">"hello"</span>);
+<span class="k">let</span> s2 = s1;           <span class="c">// move: s2 صار المالك</span>
+<span class="c">// println!("{s1}");    // ❌ s1 ما عاد صالح</span>
+<span>println!</span>(<span class="s">"{s2}"</span>);      <span class="c">// ✅</span></pre>
+  <div class="try">
+    <div class="try-title">جرّب: حرّك القيمة بين المتغيرات</div>
+    <div class="grid2">
+      <div class="box" id="box-s1"><div class="name">s1</div><div class="val" id="val-s1"></div></div>
+      <div class="box" id="box-s2"><div class="name">s2</div><div class="val" id="val-s2"></div></div>
+    </div>
+    <div class="ctl">
+      <button class="btn primary" data-own="move">let s2 = s1;</button>
+      <button class="btn" data-own="clone">let s2 = s1.clone();</button>
+      <button class="btn" data-own="use1">println!("{s1}")</button>
+      <button class="btn" data-own="use2">println!("{s2}")</button>
+      <button class="btn" data-own="reset">إعادة</button>
+    </div>
+    <div id="own-msg" class="out">جاهز. القيمة "hello" تملكها s1 الآن.</div>
+    <p class="note">لاحظ: <span class="en">clone()</span> ينسخ البيانات فعلاً، فيصير عند كل متغير مالكه. الأنواع البسيطة مثل <span class="en">i32</span> تُنسخ تلقائياً ولا تحتاج <span class="en">clone</span>.</p>
+  </div>
+  <h3>الحرّية عند نهاية النطاق</h3>
+  <p>لما يخلص <span class="en">scope</span> (الأقواس { })، Rust تستدعي <span class="en">drop</span> تلقائياً وتحرر الذاكرة. ما تحتاج تحررها بيدك.</p>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch3"> فهمت Ownership و move</label>
+</section>
+
+<!-- 4 -->
+<section class="ch" id="ch4">
+  <h2>4. الاستعارة Borrowing</h2>
+  <p class="sub">References: <span class="en">&amp;T</span> و <span class="en">&amp;mut T</span></p>
+  <p>بدل ما تنقل الملكية، تقدر <b>تستعير</b> القيمة بـ <span class="en">&amp;</span>. القاعدة الذهبية:</p>
+  <div class="tip"><b>القاعدة:</b> في أي وقت، إما <b>عدد لا نهائي من المراجع للقراءة</b> <span class="en">&amp;T</span>، أو <b>مرجع واحد للتعديل</b> <span class="en">&amp;mut T</span>، ولا يجتمعون.</div>
+  <pre><span class="k">let mut</span> v = <span>vec!</span>[<span>1</span>, <span>2</span>, <span>3</span>];
+<span class="k">let</span> a = &amp;v;      <span class="c">// read / قراءة</span>
+<span class="k">let</span> b = &amp;v;      <span class="c">// read / قراءة ثانية: مسموح</span>
+<span>println!</span>(<span class="s">"{a:?} {b:?}"</span>);
+<span class="k">let</span> c = &amp;<span class="k">mut</span> v;  <span class="c">// write: مسموح لأن a و b ما عادوا مستخدمين</span>
+c.<span>push</span>(<span>4</span>);</pre>
+  <div class="try">
+    <div class="try-title">جرّب: أضف استعارات وشوف هل المترجم يقبلها</div>
+    <div class="ctl">
+      <button class="btn" id="b-shared">+ &amp;v (قراءة)</button>
+      <button class="btn" id="b-mut">+ &amp;mut v (تعديل)</button>
+      <button class="btn" id="b-clear">امسح الكل</button>
+    </div>
+    <div id="borrow-list" style="min-height:40px"></div>
+    <div id="borrow-msg" class="out">لا توجد استعارات نشطة.</div>
+  </div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch4"> فهمت الاستعارة وقاعدة المرجع</label>
+</section>
+
+<!-- 5 -->
+<section class="ch" id="ch5">
+  <h2>5. struct و enum و match</h2>
+  <p class="sub">Structs, Enums, Pattern matching</p>
+  <p><span class="en">struct</span> يجمع بيانات مرتبطة. <span class="en">enum</span> يمثل "واحد من عدة احتمالات". و<span class="en">match</span> يفحص الاحتمالات، ولازم يغطي كل الحالات (<span class="en">exhaustive</span>).</p>
+  <pre><span class="k">enum</span> <span>Shape</span> {
+    <span>Circle</span>(<span>f64</span>),
+    <span>Rect</span> { w: <span>f64</span>, h: <span>f64</span> },
+}
+
+<span class="k">fn</span> <span>area</span>(s: &amp;<span>Shape</span>) -&gt; <span>f64</span> {
+    <span class="k">match</span> s {
+        <span>Shape::Circle</span>(r) =&gt; <span>std::f64::consts::PI</span> * r * r,
+        <span>Shape::Rect</span> { w, h } =&gt; w * h,
+    }
+}</pre>
+  <div class="try">
+    <div class="try-title">جرّب: احسب المساحة</div>
+    <div class="ctl">
+      <label class="chk"><input type="radio" name="kind" value="circle" checked> <span class="en">Circle</span></label>
+      <label class="chk"><input type="radio" name="kind" value="rect"> <span class="en">Rect</span></label>
+      <label>r / w: <input type="number" id="sa" value="3" step="0.5"></label>
+      <label id="shape-b-wrap" style="display:none">h: <input type="number" id="sb" value="4" step="0.5"></label>
+    </div>
+    <pre id="shape-call"></pre>
+    <div id="shape-out" class="out"></div>
+  </div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch5"> فهمت enum و match</label>
+</section>
+
+<!-- 6 -->
+<section class="ch" id="ch6">
+  <h2>6. الأخطاء: Option و Result</h2>
+  <p class="sub">Rust ما عندها <span class="en">null</span> ولا <span class="en">exceptions</span></p>
+  <p><span class="en">Option&lt;T&gt;</span> يعني: إما <span class="en">Some(value)</span> أو <span class="en">None</span>.<br>
+  <span class="en">Result&lt;T, E&gt;</span> يعني: إما <span class="en">Ok(value)</span> نجح، أو <span class="en">Err(error)</span> فشل. المترجم يجبرك تتعامل مع الحالتين.</p>
+  <div class="try">
+    <div class="try-title">جرّب: حوّل نص إلى رقم</div>
+    <div class="ctl">
+      <input type="text" id="txt" value="42" aria-label="النص">
+      <button class="btn" data-txt="42">42</button>
+      <button class="btn" data-txt="-7">-7</button>
+      <button class="btn" data-txt="abc">abc</button>
+      <button class="btn" data-txt="">فارغ</button>
+    </div>
+    <pre id="p-code"></pre>
+    <div id="p-out" class="out"></div>
+  </div>
+  <div class="tip"><b>عامل <span class="en">?</span>:</b> داخل دالة ترجع <span class="en">Result</span>، السطر <span class="en">let n: i32 = text.parse()?;</span> يعني: إذا نجح خذ القيمة، وإذا فشل رجّع الخطأ فوراً.</div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch6"> فهمت Option و Result</label>
+</section>
+
+<!-- 7 -->
+<section class="ch" id="ch7">
+  <h2>7. Iterators و Closures</h2>
+  <p class="sub">التعامل مع القوائم بشكل تصريحي</p>
+  <p><span class="en">iter</span> يمرّ على العناصر واحداً واحداً. <span class="en">map</span> يحوّل، و<span class="en">filter</span> يختار، و<span class="en">take</span> يأخذ أول عدد، و<span class="en">collect</span> يجمع النتيجة. الجزء بين <span class="en">| |</span> اسمه <span class="en">closure</span> وهو دالة مجهولة الاسم.</p>
+  <div class="try">
+    <div class="try-title">جرّب: فعّل وطفّي الخطوات</div>
+    <div class="ctl">
+      <label class="chk"><input type="checkbox" id="f" checked> <span class="en">filter</span> (زوجي)</label>
+      <label class="chk"><input type="checkbox" id="m" checked> <span class="en">map</span> (مربع)</label>
+      <label class="chk"><input type="checkbox" id="t" checked> <span class="en">take(3)</span></label>
+    </div>
+    <pre id="it-code"></pre>
+    <div id="it-out" class="out"></div>
+  </div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch7"> فهمت Iterators و Closures</label>
+</section>
+
+<!-- 8 -->
+<section class="ch" id="ch8">
+  <h2>8. Traits</h2>
+  <p class="sub">مثل <span class="en">interface</span> في لغات أخرى</p>
+  <p><span class="en">trait</span> يحدد سلوكاً. أي نوع يطبّقه بـ <span class="en">impl</span> يقدر يُستخدم في الدوال التي تتطلبه.</p>
+  <pre><span class="k">trait</span> <span>Speak</span> { <span class="k">fn</span> <span>speak</span>(&amp;self) -&gt; <span>String</span>; }
+
+<span class="k">struct</span> <span>Dog</span>;
+<span class="k">impl</span> <span>Speak</span> <span class="k">for</span> <span>Dog</span> {
+    <span class="k">fn</span> <span>speak</span>(&amp;self) -&gt; <span>String</span> { <span>"Woof"</span>.<span>into</span>() }
+}
+
+<span class="k">fn</span> <span>talk</span>(x: &amp;<span class="k">impl</span> <span>Speak</span>) { <span>println!</span>(<span class="s">"{}"</span>, x.<span>speak</span>()); }</pre>
+  <div class="try">
+    <div class="try-title">جرّب: مرّر قيمة للدالة <span class="en">talk</span></div>
+    <div class="ctl">
+      <button class="btn" data-talk="dog">Dog</button>
+      <button class="btn" data-talk="cat">Cat</button>
+      <button class="btn" data-talk="i32">i32</button>
+    </div>
+    <div id="tr-out" class="out">اختر قيمة.</div>
+    <p class="note">أضفنا <span class="en">Cat</span> بنفس الطريقة وطلع "Meow". أما <span class="en">i32</span> فما طبّق <span class="en">Speak</span> فالمترجم يرفض.</p>
+  </div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch8"> فهمت Traits</label>
+</section>
+
+<!-- 10 lifetimes -->
+<section class="ch" id="ch10">
+  <h2>9. الأعمار Lifetimes</h2>
+  <p class="sub">Lifetimes: <span class="en">'a</span></p>
+  <p>كل مرجع (<span class="en">&amp;</span>) له عمر، وهو المدة التي تبقى فيها البيانات حية. Rust تمنع المرجع أن يعيش أطول من البيانات التي يشير إليها، لأن ذلك يسبب <span class="en">dangling reference</span> أي مرجع يشير إلى ذاكرة محذوفة.</p>
+  <pre><span class="k">fn</span> <span>longest</span>&lt;'a&gt;(a: &amp;'a <span>str</span>, b: &amp;'a <span>str</span>) -&gt; &amp;'a <span>str</span> {
+    <span class="k">if</span> a.<span>len</span>() &gt; b.<span>len</span>() { a } <span class="k">else</span> { b }
+}
+
+<span class="k">fn</span> <span>main</span>() {
+    <span class="k">let</span> s1 = <span>String</span>::<span>from</span>(<span class="s">"long string"</span>);
+    <span class="k">let</span> result;
+    {
+        <span class="k">let</span> s2 = <span>String</span>::<span>from</span>(<span class="s">"xyz"</span>);
+        result = <span>longest</span>(s1.<span>as_str</span>(), s2.<span>as_str</span>());
+        <span>println!</span>(<span class="s">"{result}"</span>);   <span class="c">// ✅</span>
+    }
+    <span class="c">// println!("{result}"); // ❌ s2 خلص عمره قبل هذا السطر</span>
+}</pre>
+  <div class="try">
+    <div class="try-title">جرّب: متى يصير المرجع صالحاً؟</div>
+    <div class="ctl">
+      <button class="btn" data-life="inside">استخدم result داخل الكتلة</button>
+      <button class="btn" data-life="after">استخدم result بعد الكتلة</button>
+      <button class="btn" data-life="dangle">دالة ترجع &amp;String بدون مالك</button>
+    </div>
+    <div id="life-out" class="out">اختر حالة.</div>
+  </div>
+  <h3>المعامل 'a في الدوال</h3>
+  <p>التوقيع <span class="en">&lt;'a&gt;</span> لا ينشئ عمراً جديداً، بل <b>يربط</b> الأعمار ببعضها: المرجع المُرجَع يعيش مدة أقصر مدخل بين <span class="en">a</span> و <span class="en">b</span>. المترجم لا يعرف أيهما أطول وقت التشغيل، فيتأكد أن النتيجة لا تُستخدم بعد انتهاء أي منهما.</p>
+  <div class="tip"><b>قاعدة سريعة:</b> معظم الوقت المترجم يستنتج الأعمار بنفسه (lifetime elision). تكتبها بيدك فقط عندما تُرجع مرجعاً وفيه أكثر من مدخل مرجعي.</div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch10"> فهمت Lifetimes</label>
+</section>
+
+<!-- 11 threads -->
+<section class="ch" id="ch11">
+  <h2>10. Threads والتزامن</h2>
+  <p class="sub">Concurrency: <span class="en">thread::spawn</span>, <span class="en">Arc</span>, <span class="en">Mutex</span></p>
+  <p>Rust تسمح بتشغيل أكثر من <span class="en">thread</span> بالتوازي، والمترجم يمنع <b>سباق البيانات</b> (data race) وقت الترجمة. لا يمكن مشاركة قيمة قابلة للتعديل بين threads بدون حماية.</p>
+  <p><span class="en">Mutex&lt;T&gt;</span> يقفل القيمة: <span class="en">lock()</span> يعطيك الوصول، والقفل يُفلت تلقائياً عند انتهاء المتغير.<br><span class="en">Arc&lt;T&gt;</span> مؤشر مشترك وآمن بين threads. أما <span class="en">Rc</span> فللخيط الواحد فقط.</p>
+  <pre><span class="k">use</span> std::{thread, sync::{Arc, Mutex}};
+
+<span class="k">fn</span> <span>main</span>() {
+    <span class="k">let</span> counter = <span>Arc::new</span>(<span>Mutex::new</span>(<span>0</span>));
+    <span class="k">let mut</span> handles = <span>vec!</span>[];
+    <span class="k">for</span> _ <span class="k">in</span> <span>0</span>..<span>5</span> {
+        <span class="k">let</span> c = <span>Arc::clone</span>(&amp;counter);
+        handles.<span>push</span>(<span>thread::spawn</span>(<span class="k">move</span> || {
+            <span class="k">let mut</span> n = c.<span>lock</span>().<span>unwrap</span>();
+            *n += <span>1</span>;
+        }));
+    }
+    <span class="k">for</span> h <span class="k">in</span> handles { h.<span>join</span>().<span>unwrap</span>(); }
+    <span>println!</span>(<span class="s">"Result: {}"</span>, *counter.<span>lock</span>().<span>unwrap</span>());
+}</pre>
+  <div class="try">
+    <div class="try-title">جرّب: عدد الـ threads ونوع المؤشر</div>
+    <div class="ctl">
+      <label>عدد threads: <input type="number" id="th-n" value="5" min="1" max="8"></label>
+      <label class="chk"><input type="radio" name="mode" value="arc" checked> <span class="en">Arc&lt;Mutex&gt;</span></label>
+      <label class="chk"><input type="radio" name="mode" value="rc"> <span class="en">Rc&lt;Mutex&gt;</span></label>
+    </div>
+    <pre id="th-code"></pre>
+    <div id="th-out" class="out"></div>
+    <p class="note">مع <span class="en">Arc&lt;Mutex&gt;</span> النتيجة دائماً تساوي عدد الـ threads بعد <span class="en">join()</span>. مع <span class="en">Rc</span> المترجم يرفض، لأن <span class="en">Rc</span> غير آمن للإرسال بين threads.</p>
+  </div>
+  <div class="tip"><b>نسيت <span class="en">move</span>؟</b> الـ closure تحتاج <span class="en">move</span> لأنها تعيش أطول من الدالة اللي أنشأتها، وبدونها يظهر <span class="en">error[E0373]</span>.</div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch11"> فهمت threads و Arc و Mutex</label>
+</section>
+
+<!-- 12 structure -->
+<section class="ch" id="ch12">
+  <h2>12. هيكل المشروع وسير العمل</h2>
+  <p class="sub">Project structure and workflow: <span class="en">laravel-rust-base</span></p>
+  <p>بعد أن تعلمت Rust، هذا القسم يشرح المشروع الذي تبني فيه API حقيقياً. ابدأ بمعرفة أي مجلد مسؤول عن أي عمل:</p>
+  <table>
+    <tr><th>المجلد</th><th>وظيفته</th></tr>
+    <tr><td class="en">src/app.rs</td><td>إعداد التطبيق: المسارات والوسطاء والترحيلات</td></tr>
+    <tr><td class="en">src/routes/</td><td>قوائم المسارات، مثل <span class="en">api.rs</span></td></tr>
+    <tr><td class="en">src/http/handlers/</td><td>الـ handlers، ملف لكل مورد</td></tr>
+    <tr><td class="en">src/actions/</td><td>منطق العمل الذي تستدعيه الـ handlers</td></tr>
+    <tr><td class="en">src/http/requests/</td><td>بنيات المدخلات بعد التحقق</td></tr>
+    <tr><td class="en">src/http/resources/</td><td>شكل JSON لكل نموذج</td></tr>
+    <tr><td class="en">src/models/</td><td>النماذج، ومعها المصنع والسياسة</td></tr>
+    <tr><td class="en">database/migrations/</td><td>تغييرات المخطط، للأمام فقط</td></tr>
+    <tr><td class="en">lang/</td><td>الترجمات <span class="en">en.json</span> و<span class="en">ar.json</span></td></tr>
+    <tr><td class="en">tests/</td><td>اختبارات الميزات عبر HTTP</td></tr>
+  </table>
+  <div class="tip"><b>القاعدة:</b> الـ handler نحيف، والـ action هي التي تنجز العمل. اقرأ المدخل، واستدعِ action واحدة، وأعِد الرد داخل الغلاف <span class="en">{ success, message, data }</span>.</div>
+
+  <h3>تفاصيل كل مجلد وملف</h3>
+  <p>كل مجلد له وظيفة واحدة. في كل بند ستجد: ما الموجود فيه، وأهم الدوال والأنواع، ومتى تلمسه. اضغط على أي بند لتفتحه.</p>
+
+  <details class="step"><summary><span class="en">src/app.rs</span>: قلب التطبيق</summary>
+    <p>يعرّف التطبيق ويربط أجزاءه ببعضها. لا يحتوي على منطق عمل.</p>
+    <table>
+      <tr><th>الاسم</th><th>النوع</th><th>ماذا يفعل</th></tr>
+      <tr><td class="en">configure()</td><td>دالة</td><td>تُرجع إعداد التطبيق: الترحيلات، والمسارات (web وapi وchannels)، ومسار الصحة <span class="en">/up</span>، والمصادقة، ومعالجة الأخطاء، والوسطاء.</td></tr>
+      <tr><td class="en">create()</td><td>دالة</td><td>تبني التطبيق الفعلي من <span class="en">configure()</span>.</td></tr>
+    </table>
+    <p><b>متى تلمسه:</b> عندما تضيف وسيطاً عاماً يعمل على كل الطلبات، أو تغيّر ترتيب المسارات.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/main.rs</span> و<span class="en">src/lib.rs</span>: البداية وقائمة الوحدات</summary>
+    <p><span class="en">main.rs</span> ينادي <span class="en">create()</span> ثم يشغّل الخادم. أما <span class="en">lib.rs</span> فيعلن كل وحدة بـ <span class="en">pub mod</span>.</p>
+    <p><b>قاعدة مهمة:</b> أي ملف لا تعلنه في <span class="en">lib.rs</span> أو في <span class="en">mod.rs</span> الأب يتجاهله Rust بصمت. إذا كتبت ملفاً ولم يحدث شيء، فالسبب غالباً هذا.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/routes/</span>: خريطة الروابط</summary>
+    <p>يحدد أي رابط يذهب إلى أي handler. لا ينفّذ منطقاً.</p>
+    <table>
+      <tr><th>الملف</th><th>ماذا فيه</th></tr>
+      <tr><td class="en">api.rs</td><td><span class="en">routes(route)</span> تسجّل <span class="en">/version</span> و<span class="en">/ping</span> و<span class="en">/locales</span> و<span class="en">/options</span>، ومسارات الموقع العام (<span class="en">examples</span>)، ومجموعة الإدارة تحت <span class="en">/api/admin</span> مع مفتاح الإيقاف.</td></tr>
+      <tr><td class="en">web.rs</td><td>مسارات الصفحات التي تعتمد على الجلسة.</td></tr>
+      <tr><td class="en">channels.rs</td><td>مسارات القنوات للبث الفوري. يمكن تركه فارغاً إذا لم تحتجه.</td></tr>
+    </table>
+    <p><b>متى تلمسه:</b> عند إضافة مسار جديد أو تغيير صلاحياته.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/http/handlers/</span>: الـ handlers</summary>
+    <p>كل handler دالة <span class="en">async</span> تأخذ مدخلات مُنمطة (<span class="en">Query</span> و<span class="en">Valid</span> و<span class="en">Params</span>) وتُرجع رداً. يجب أن تبقى قصيرة.</p>
+    <table>
+      <tr><th>الملف أو الدالة</th><th>ماذا يفعل</th></tr>
+      <tr><td class="en">api/examples.rs: index(), show()</td><td><span class="en">index</span> يأخذ فلتر <span class="en">ExampleFilter</span> ويُرجع صفحة من النتائج. <span class="en">show</span> يأخذ المثال نفسه من الرابط.</td></tr>
+      <tr><td class="en">api/admin/examples.rs: index, store, show, update, destroy</td><td>الإجراءات السبعة القياسية للإدارة (هنا الخمسة المعروضة). <span class="en">store</span> و<span class="en">update</span> يتحققان من المدخلات قبل التنفيذ.</td></tr>
+      <tr><td class="en">api/admin/auth.rs، users.rs، roles.rs</td><td>تسجيل الدخول، وإدارة المستخدمين، وإدارة الأدوار.</td></tr>
+      <tr><td class="en">api/options.rs</td><td>قوائم الفلاتر والخيارات التي تحتاجها الواجهة الأمامية.</td></tr>
+      <tr><td class="en">api/openapi/</td><td>وحدات توثيق OpenAPI. كل ملف يصف مورداً واحداً.</td></tr>
+    </table>
+    <p><b>متى تلمسه:</b> عند إضافة مورد أو إجراء جديد. انسخ ملف <span class="en">examples.rs</span> وعدّله.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/http/requests/</span>: بنيات المدخلات</summary>
+    <p>كل بنية تصف ما يرسله المستخدم وتحمل قواعد التحقق.</p>
+    <table>
+      <tr><th>الاسم</th><th>ماذا يفعل</th></tr>
+      <tr><td class="en">StoreExampleRequest</td><td>بيانات إنشاء مثال. الحقول المطلوبة نوعها عادي، والاختيارية <span class="en">Option</span>.</td></tr>
+      <tr><td class="en">UpdateExampleRequest</td><td>بيانات التحديث. كل حقل <span class="en">Sometimes</span>، فالحقل الغائب يحتفظ بقيمته.</td></tr>
+      <tr><td class="en">ExampleTranslationInput</td><td>ترجمة مثال إلى لغة أخرى.</td></tr>
+      <tr><td class="en">login_request، two_factor_request، change_password_request</td><td>مدخلات الدخول والتحقق الثنائي وكلمات المرور.</td></tr>
+    </table>
+    <p>كل بنية عليها <span class="en">#[laravel::input]</span> و<span class="en">#[validate(...)]</span>، وهذا يحدد من يحق له الإرسال.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/http/resources/</span>: شكل الرد</summary>
+    <p>يحوّل النموذج الداخلي إلى JSON يراه العميل. هنا تقرر أي الحقول تخرج، وأيها يُخفى.</p>
+    <table>
+      <tr><th>الملف</th><th>ماذا فيه</th></tr>
+      <tr><td class="en">example_resource.rs</td><td><span class="en">ExampleResource</span> لشكل الإدارة، و<span class="en">ExampleTranslationResource</span> للترجمات.</td></tr>
+      <tr><td class="en">website/example_resource.rs</td><td>النسخة العامة: تعرض المنشور فقط، وباللغة التي يطلبها الزائر.</td></tr>
+      <tr><td class="en">admin_user_resource.rs، permission_resource.rs</td><td>شكل المستخدمين والصلاحيات في الإدارة.</td></tr>
+    </table>
+    <p><b>قاعدة المشروع:</b> لا يخرج أي حقل من الواجهة دون مورد. بهذا تبقى الإجابات متسقة، وتُخفى الحقول الحساسة.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/http/query_filter/</span>: الفلاتر والترتيب</summary>
+    <p>يحوّل الرابط مثل <span class="en">?search=…&amp;sort=…&amp;limit=…</span> إلى استعلام آمن.</p>
+    <table>
+      <tr><th>الاسم</th><th>النوع</th><th>ماذا يفعل</th></tr>
+      <tr><td class="en">ExampleFilter</td><td>struct</td><td>يحمل قيم البحث والترتيب والصفحة من الرابط.</td></tr>
+      <tr><td class="en">ExampleSort</td><td>enum</td><td>قائمة أعمدة الترتيب المسموحة فقط. أي عمود آخر يُحذف.</td></tr>
+      <tr><td class="en">apply(&amp;self, query)</td><td>دالة</td><td>تضيف الشروط إلى الاستعلام، وتنتهي دائماً بـ <span class="en">id</span> كفاصل حتى لا تتكرر الصفحات.</td></tr>
+      <tr><td class="en">catalog.rs</td><td>ملف</td><td>قائمة كل الفلاتر. تغذّي توثيق OpenAPI، ويجب أن تطابق الفلتر الفعلي.</td></tr>
+    </table>
+  </details>
+
+  <details class="step"><summary><span class="en">src/http/middleware/</span>: الوسطاء</summary>
+    <p>كود يعمل قبل الـ handler (وأحياناً بعده). إذا فشل فحص، يتوقف الطلب هناك.</p>
+    <table>
+      <tr><th>الاسم</th><th>ماذا يفعل</th></tr>
+      <tr><td class="en">ensure_admin_api_enabled</td><td>مفتاح الإيقاف: يغلق واجهة الإدارة كلها إذا كانت <span class="en">ADMIN_API_ENABLED</span> قيمتها false.</td></tr>
+      <tr><td class="en">ensure_admin_user</td><td>يتحقق أن المستخدم مدير نشط، وإلا فالرد <span class="en">403</span>.</td></tr>
+      <tr><td class="en">ensure_permission(request, next, permission)</td><td>يتحقق من صلاحية محددة لهذا الإجراء.</td></tr>
+      <tr><td class="en">set_locale</td><td>يختار اللغة من الترويسة <span class="en">x-locale</span> أو <span class="en">Accept-Language</span>.</td></tr>
+    </table>
+    <p>الملفات: <span class="en">admin_api.rs</span> و<span class="en">locale.rs</span> و<span class="en">handle_inertia_requests.rs</span> و<span class="en">docs.rs</span>.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/http/api_base/</span>: الغلاف الموحد</summary>
+    <p>كل رد يمر من هنا، فيكون شكله واحداً دائماً.</p>
+    <table>
+      <tr><th>الاسم</th><th>ماذا يفعل</th></tr>
+      <tr><td class="en">ApiResponse&lt;T&gt;</td><td>الرد لعنصر واحد: <span class="en">success</span> و<span class="en">message</span> و<span class="en">data</span>.</td></tr>
+      <tr><td class="en">PaginatedResponse&lt;T&gt;</td><td>الرد للقوائم، ويضيف <span class="en">pagination</span>.</td></tr>
+      <tr><td class="en">ErrorResponse</td><td>شكل الخطأ: <span class="en">success: false</span> و<span class="en">error</span>، وأضف <span class="en">errors</span> عند فشل التحقق.</td></tr>
+      <tr><td class="en">ok()، created()، paginated()</td><td>دوال تغلّف البيانات بالغلاف الصحيح وترجع رمز الحالة المناسب.</td></tr>
+      <tr><td class="en">Csv</td><td>يبني ملف CSV للتصدير: <span class="en">push</span> يضيف صفاً، و<span class="en">download(name)</span> يرسله.</td></tr>
+      <tr><td class="en">BulkDeleteResult</td><td>يخبرك بما طُلب حذفه وبما حُذف فعلاً في الحذف الجماعي.</td></tr>
+      <tr><td class="en">resource.rs</td><td>السمة <span class="en">ApiResource&lt;M&gt;</span> التي تربط المورد بالنموذج.</td></tr>
+    </table>
+  </details>
+
+  <details class="step"><summary><span class="en">src/actions/</span>: منطق العمل</summary>
+    <p>كل ملف دوال <span class="en">async</span> حرة، لا تعرف شيئاً عن HTTP. لذلك يمكن اختبارها مباشرة.</p>
+    <table>
+      <tr><th>الدالة</th><th>ماذا تفعل</th></tr>
+      <tr><td class="en">find_all_paginated(filter)</td><td>تجلب صفحة من الأمثلة بعد تطبيق الفلتر.</td></tr>
+      <tr><td class="en">find_all_published(filter, locale)</td><td>تجلب الأمثلة المنشورة فقط، باللغة التي يطلبها الزائر.</td></tr>
+      <tr><td class="en">create(input, notify)</td><td>تنشئ مثالاً، وترسل بريداً إذا طُلب ذلك.</td></tr>
+      <tr><td class="en">update(example, input)</td><td>تحدّث مثالاً موجوداً.</td></tr>
+      <tr><td class="en">delete(example) و bulk_delete(ids)</td><td>حذف مثال واحد، أو عدة أمثلة دفعة واحدة.</td></tr>
+      <tr><td class="en">export(filter)</td><td>تجلب كل الصفوف المطابقة للتصدير.</td></tr>
+      <tr><td class="en">load_translation(example, locale)</td><td>تحمّل ترجمة المثال للغة المطلوبة.</td></tr>
+    </table>
+    <p>ملفات أخرى: <span class="en">admin_auth.rs</span> للدخول والرموز، و<span class="en">email.rs</span> لإرسال البريد، و<span class="en">uploads.rs</span> لرفع الصور.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/models/</span>: النماذج (الجداول كبنيات)</summary>
+    <p>كل ملف يمثل جدولاً، ومعه مصنعه (factory) وسياسته في نفس الملف.</p>
+    <table>
+      <tr><th>الاسم</th><th>ماذا يفعل</th></tr>
+      <tr><td class="en">Example</td><td>بنية بالحقول: <span class="en">id</span> و<span class="en">title</span> و<span class="en">slug</span> و<span class="en">description</span> و<span class="en">image_path</span> و<span class="en">publish</span>، وطوابع الوقت، والترجمات.</td></tr>
+      <tr><td class="en">translation(locale) و localized(locale)</td><td>دوال تُرجع ترجمة المثال للغة المحددة، أو النص الافتراضي إن لم توجد.</td></tr>
+      <tr><td class="en">is_published()</td><td>شرط يُستخدم في الاستعلامات: المنشور فقط.</td></tr>
+      <tr><td class="en">ExampleFactory و draft()</td><td>ينشئ بيانات اختبار. <span class="en">draft()</span> ينشئ مسودة غير منشورة.</td></tr>
+      <tr><td class="en">user، role، personal_access_token، refresh_token، two_factor_recovery_code</td><td>نماذج المستخدمين والأدوار ورموز الدخول وأكواد الاسترداد.</td></tr>
+    </table>
+  </details>
+
+  <details class="step"><summary><span class="en">src/constant/</span>: الثوابت والصلاحيات</summary>
+    <table>
+      <tr><th>الاسم</th><th>النوع</th><th>ماذا يفعل</th></tr>
+      <tr><td class="en">PermissionSection</td><td>enum</td><td>يسرد أقسام الصلاحيات، مثل <span class="en">Example</span>. أضف قسماً هنا عند إضافة مورد.</td></tr>
+      <tr><td class="en">Ability</td><td>enum</td><td>الأفعال: <span class="en">Show</span> و<span class="en">Create</span> و<span class="en">Update</span> و<span class="en">Delete</span>.</td></tr>
+      <tr><td class="en">Permission</td><td>struct</td><td>يجمع القسم والفعل. دوال: <span class="en">name()</span> و<span class="en">all()</span> و<span class="en">satisfied_by()</span>.</td></tr>
+      <tr><td class="en">role_code.rs</td><td>ملف</td><td>أكواد الأدوار، مثل <span class="en">SUPER_ADMIN</span>.</td></tr>
+      <tr><td class="en">serialized_group.rs</td><td>ملف</td><td>مجموعات الحقول، مثل <span class="en">Details</span>، لتحديد ما يظهر في القائمة وما يظهر في التفاصيل.</td></tr>
+    </table>
+  </details>
+
+  <details class="step"><summary><span class="en">src/policies/</span>: من يملك ماذا</summary>
+    <p>قواعد الملكية والصلاحية على مستوى النموذج، مثل <span class="en">admin.rs</span>. يستدعيها الـ handler أو الوسيط حين يحتاج القرار إلى معرفة المالك.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/config/</span>: الإعدادات</summary>
+    <p>يقرأ القيم من ملف <span class="en">.env</span> ويحوّلها إلى بنيات منمطة: <span class="en">database.rs</span> و<span class="en">cors.rs</span> و<span class="en">services.rs</span>. استخدم هذه الإعدادات بدلاً من قراءة متغيرات البيئة في كل مكان.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/i18n/</span>: اللغات والترجمات</summary>
+    <p>يحدد اللغات المدعومة (<span class="en">en</span> و<span class="en">ar</span>) و<span class="en">Locale</span>. و<span class="en">catalog.rs</span> يقرأ ملفات الترجمة، و<span class="en">validation.rs</span> يترجم رسائل التحقق.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/mail/</span> و<span class="en">src/factories/</span> و<span class="en">src/contracts/</span>: البريد</summary>
+    <p><span class="en">mail/</span> يحتوي رسائل البريد مثل <span class="en">example_created.rs</span>. و<span class="en">factories/email/</span> ينشئ هذه الرسائل. و<span class="en">contracts/</span> يعرّف السمات التي يجب أن تطبّقها المصانع.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/events/</span> و<span class="en">src/listeners/</span>: الأحداث والمستمعون</summary>
+    <p>الحدث يعلن أن شيئاً وقع، والمستمع يتفاعل معه. اقرأ <span class="en">mod.rs</span> في كل مجلد لترى ما هو معرّف فعلاً.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/console/</span>: أوامر <span class="en">laravel</span></summary>
+    <table>
+      <tr><th>الملف</th><th>الأمر</th></tr>
+      <tr><td class="en">admin.rs</td><td><span class="en">laravel admin:create</span> ينشئ مديراً.</td></tr>
+      <tr><td class="en">install.rs</td><td><span class="en">laravel install</span> يجهّز المشروع خطوة بخطوة.</td></tr>
+      <tr><td class="en">openapi_generate.rs</td><td><span class="en">laravel openapi:generate</span> يولّد ملف التوثيق.</td></tr>
+      <tr><td class="en">inspire.rs</td><td>أمر تجريبي بسيط.</td></tr>
+    </table>
+  </details>
+
+  <details class="step"><summary><span class="en">src/testing.rs</span>: أدوات الاختبار</summary>
+    <p><span class="en">super_admin()</span> تُرجع مستخدماً بكل الصلاحيات. و<span class="en">admin_with(&amp;[…])</span> تُرجع مديراً بصلاحيات محددة فقط. تستعملهما الاختبارات مع <span class="en">.acting_as(...)</span>.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">src/http/docs/</span>: مخططات OpenAPI</summary>
+    <p><span class="en">schemas/</span> يصف شكل كل نموذج للتوثيق. و<span class="en">parameters.rs</span> يحتوي المعاملات المشتركة. و<span class="en">openapi.rs</span> يجمع كل ذلك.</p>
+    <p><b>لا تكتب ملف <span class="en">docs/openapi.json</span> يدوياً.</b> ولّده بالأمر <span class="en">laravel openapi:generate</span>.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">database/</span>: الترحيلات والبذور</summary>
+    <p><span class="en">migrations/</span> ملفات مرقمة بالتاريخ، تُنفَّذ مرة واحدة، وللأمام فقط. و<span class="en">seeders/</span> يضع بيانات أولية، مثل <span class="en">examples.rs</span>.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">lang/</span>: ملفات الترجمة</summary>
+    <p><span class="en">en.json</span> و<span class="en">ar.json</span>. كل رسالة تستخدمها الواجهة يجب أن تكون في الملفين معاً، وإلا يفشل <span class="en">cargo test</span>.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">tests/</span>: الاختبارات</summary>
+    <p>كل ملف يختبر جزءاً من التطبيق عبر طلبات HTTP حقيقية. أمثلة: <span class="en">examples.rs</span> و<span class="en">admin_auth.rs</span> و<span class="en">docs.rs</span>، والأخير يقارن التوثيق بالمسارات الفعلية.</p>
+  </details>
+
+  <details class="step"><summary><span class="en">features/</span> و<span class="en">docs/</span> و<span class="en">crates/</span> و<span class="en">scripts/</span></summary>
+    <p><span class="en">features/</span> فيه ملف README لكل ميزة: ماذا تفعل، وكيف تُزال. و<span class="en">docs/</span> فيه أدلة المشروع، واقرأ <span class="en">03-adding-a-resource.md</span> قبل أي مورد جديد. و<span class="en">crates/api_openapi/</span> مكتبة صغيرة تبني التوثيق. و<span class="en">scripts/check.sh</span> هو بوابة الجودة قبل أي إصدار.</p>
+  </details>
+
+  <h3>مسار الطلب</h3>
+  <ol>
+    <li><b>التوجيه:</b> <span class="en">src/routes/api.rs</span> يطابق الرابط.</li>
+    <li><b>الوسطاء:</b> مفتاح الإيقاف، ثم الرمز، ثم المدير، ثم الصلاحية.</li>
+    <li><b>الاستخراج:</b> <span class="en">Valid&lt;T&gt;</span> يتحقق من الجسم قبل الـ handler.</li>
+    <li><b>الـ handler:</b> يستدعي action في <span class="en">src/actions/</span>.</li>
+    <li><b>الرد:</b> المورد يشكّل البيانات، والغلاف يغلفها.</li>
+  </ol>
+
+  <h3>كيف تضيف ميزة خطوة بخطوة</h3>
+  <p>ابدأ دائماً بالأوامر، ثم انسخ الملف المشابه وعدّله. مثال: مورد <span class="en">Tag</span> بحقل <span class="en">name</span>:</p>
+  <pre><span class="cmd">laravel</span> <span class="v-create">make:migration</span> <span class="t-name">create_tags_table</span>
+<span class="cmd">laravel</span> <span class="v-run">migrate</span>
+<span class="cmd">laravel</span> <span class="v-other">route:list</span>
+<span class="cmd">cargo</span> <span class="v-test">test</span> <span class="t-name">tags</span>
+<span class="cmd">laravel</span> <span class="v-build">openapi:generate</span>
+<span class="cmd">scripts/check.sh</span></pre>
+  <details class="step"><summary>1. الترحيل: جدول <span class="en">tags</span></summary><p>انسخ ترحيل <span class="en">examples</span>، وغيّر اسم الجدول والأعمدة، ثم شغّل <span class="en">laravel migrate</span>.</p></details>
+  <details class="step"><summary>2. النموذج والمصنع</summary><p>أنشئ <span class="en">src/models/tag.rs</span> بالنمط نفسه، وصدّره من <span class="en">src/models/mod.rs</span>.</p></details>
+  <details class="step"><summary>3. الفلتر والكتالوج</summary><p>أنشئ <span class="en">tag_filter.rs</span>، واجعل أعمدة الترتيب مسموحاً بها فقط، وأضفه إلى <span class="en">catalogs()</span>.</p></details>
+  <details class="step"><summary>4. الطلبات والترجمات</summary><p>أنشئ <span class="en">tag_request.rs</span>. وأضف أسماء الحقول تحت <span class="en">attributes</span> في <span class="en">lang/en.json</span> و<span class="en">lang/ar.json</span> معاً.</p></details>
+  <details class="step"><summary>5. الموارد</summary><p>انسخ مورد <span class="en">examples</span> لنسختي الإدارة والموقع، واترك الحقول التفصيلية كـ <span class="en">Option</span>.</p></details>
+  <details class="step"><summary>6. الـ action</summary><p>أنشئ <span class="en">src/actions/tags.rs</span>، وصرّح بـ <span class="en">pub mod tags;</span> في <span class="en">src/actions/mod.rs</span>.</p></details>
+  <details class="step"><summary>7. الـ handlers والمسارات والصلاحيات</summary><p>أنشئ ملفي الـ handlers. وأضف <span class="en">Tag</span> إلى <span class="en">PermissionSection</span>، ثم سجّل المسارات بصلاحية لكل إجراء، وتحقق بـ <span class="en">laravel route:list</span>.</p></details>
+  <details class="step"><summary>8. التوثيق</summary><p>أضف مخطط OpenAPI وسجّل وحدته في <span class="en">modules()</span>، ثم شغّل <span class="en">laravel openapi:generate</span>. لا تعدّل <span class="en">docs/openapi.json</span> يدوياً أبداً.</p></details>
+  <details class="step"><summary>9. الاختبارات والبوابة</summary><p>أضف <span class="en">tests/tags.rs</span> مع اختبار <span class="en">403</span> لكل صلاحية، ثم شغّل <span class="en">scripts/check.sh</span> حتى يصبح كل شيء أخضر.</p></details>
+
+  <div class="try">
+    <div class="try-title">جرّب بنفسك</div>
+    <p>نفّذ القائمة كاملة لمورد <span class="en">Tag</span>. النسخة الكاملة من هذا الدليل موجودة في ملحق الكتاب (Appendix B) مع أمثلة إضافية.</p>
+  </div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch12"> فهمت هيكل المشروع وسير العمل</label>
+</section>
+
+<!-- 9 -->
+<section class="ch" id="ch9">
+  <h2>11. اختبر نفسك</h2>
+  <p class="sub">5 أسئلة سريعة</p>
+  <div id="quiz"></div>
+  <div class="ctl"><button class="btn primary" id="check">تحقق من الإجابات</button></div>
+  <div id="quiz-res" class="res"></div>
+  <label class="checklist-label"><input type="checkbox" data-ch="ch9"> خلصت الاختبار</label>
+</section>
+
+<!-- Glossary -->
+<section class="ch" id="gloss">
+  <h2>القاموس السريع</h2>
+  <p class="sub">Glossary</p>
+  <table>
+    <tr><th>English</th><th>معناه</th></tr>
+    <tr><td class="en">let</td><td>يعرّف متغيراً</td></tr>
+    <tr><td class="en">mut</td><td>يجعل المتغير قابلاً للتعديل</td></tr>
+    <tr><td class="en">ownership</td><td>كل قيمة لها مالك واحد</td></tr>
+    <tr><td class="en">move / clone</td><td>نقل الملكية / نسخ البيانات</td></tr>
+    <tr><td class="en">borrow (&amp;, &amp;mut)</td><td>استعارة للقراءة / للتعديل</td></tr>
+    <tr><td class="en">struct / enum</td><td>نوع بيانات مركّب / نوع له عدة احتمالات</td></tr>
+    <tr><td class="en">match</td><td>فحص الأنماط، لازم يغطي كل الحالات</td></tr>
+    <tr><td class="en">Option / Result</td><td>قيمة قد لا توجد / نتيجة نجاح أو فشل</td></tr>
+    <tr><td class="en">trait / impl</td><td>سلوك مشترك / تطبيق السلوك على نوع</td></tr>
+    <tr><td class="en">closure</td><td>دالة مجهولة الاسم تلتقط المتغيرات حولها</td></tr>
+    <tr><td class="en">cargo</td><td>أداة البناء وإدارة المشاريع</td></tr>
+    <tr><td class="en">panic</td><td>توقف البرنامج عند خطأ لا يُعالج</td></tr>
+    <tr><td class="en">lifetime ('a)</td><td>عمر المرجع، يمنع استخدامه بعد انتهاء البيانات</td></tr>
+    <tr><td class="en">thread::spawn</td><td>تشغيل كود في thread منفصل</td></tr>
+    <tr><td class="en">Arc / Mutex</td><td>مؤشر مشترك آمن بين threads / قفل يحمي القيمة</td></tr>
+  </table>
+</section>
+
+<footer>Rust بالتفاعل · الأمثلة مبسطة للتعلم · للتجربة الكاملة: <a href="https://doc.rust-lang.org/book/" class="en">The Rust Book</a>
+<div style="margin-top:10px">المشروع على GitHub: <a href="https://github.com/obadatarazi/laravel-rust-base" target="_blank" rel="noopener">obadatarazi/laravel-rust-base</a></div>
+<div style="margin-top:6px">Powered by <a href="https://cupcoding.com/" target="_blank" rel="noopener" aria-label="CupCoding"><img src="icons/cupcoding-logo.png" alt="CupCoding" style="height:24px;width:auto;vertical-align:middle;border:0"></a></div></footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---- side menu: highlight the section being read ---- */
+const tocLinks = [...document.querySelectorAll('nav.toc a')];
+const spy = new IntersectionObserver(entries => entries.forEach(entry => {
+  if (entry.isIntersecting) tocLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + entry.target.id));
+}), { rootMargin: '-35% 0px -55% 0px' });
+document.querySelectorAll('section.ch').forEach(s => spy.observe(s));
+
+/* ---- progress ---- */
+const done = new Set();
+try { JSON.parse(localStorage.getItem('rustDone') || '[]').forEach(x => done.add(x)); } catch (e) {}
+function updateProgress() {
+  const boxes = document.querySelectorAll('[data-ch]');
+  $('prog').style.width = (done.size / boxes.length * 100) + '%';
+  $('progtxt').textContent = done.size + ' / ' + boxes.length;
+}
+document.querySelectorAll('[data-ch]').forEach(cb => {
+  cb.checked = done.has(cb.dataset.ch);
+  cb.addEventListener('change', () => {
+    cb.checked ? done.add(cb.dataset.ch) : done.delete(cb.dataset.ch);
+    try { localStorage.setItem('rustDone', JSON.stringify([...done])); } catch (e) {}
+    updateProgress();
+  });
+});
+updateProgress();
+
+/* ---- 1: variables ---- */
+function renderHello() {
+  const mut = $('mut').checked;
+  $('l-count').textContent = 'let ' + (mut ? 'mut ' : '') + 'count = 0;';
+  const o = $('out1');
+  if (mut) { o.className = 'out'; o.textContent = 'Hello, Rust! count = 1'; }
+  else { o.className = 'out err'; o.textContent = 'error[E0384]: cannot assign twice to immutable variable `count`'; }
+}
+$('mut').addEventListener('change', renderHello);
+renderHello();
+
+/* ---- 2: types ---- */
+const TYPES = { i8: [-128, 127], u8: [0, 255], i32: [-2147483648, 2147483647], u32: [0, 4294967295] };
+function renderType() {
+  const t = $('ty').value, raw = $('val').value.trim(), v = Number(raw);
+  const [min, max] = TYPES[t];
+  $('ty-range').textContent = t + ': from ' + min + ' to ' + max;
+  $('ty-code').textContent = 'let x: ' + t + ' = ' + (raw === '' ? '0' : raw) + ';';
+  const ok = raw !== '' && Number.isInteger(v) && v >= min && v <= max;
+  const o = $('out2');
+  if (ok) { o.className = 'out'; o.textContent = 'OK: the value fits in ' + t; }
+  else { o.className = 'out err'; o.textContent = 'error: literal out of range for `' + t + '`'; }
+}
+$('ty').addEventListener('change', renderType);
+$('val').addEventListener('input', renderType);
+renderType();
+
+/* ---- 3: ownership ---- */
+let own = { s1: 'owned', s2: 'none' };
+function renderOwn() {
+  for (const k of ['s1', 's2']) {
+    const b = $('box-' + k), v = $('val-' + k);
+    b.className = 'box ' + own[k];
+    if (own[k] === 'owned') v.textContent = '"hello"';
+    else if (own[k] === 'moved') v.textContent = '"hello" (moved)';
+    else v.textContent = 'not declared yet';
+  }
+}
+function setOwnMsg(text, bad) { const o = $('own-msg'); o.textContent = text; o.className = 'out' + (bad ? ' err' : ''); }
+document.querySelectorAll('[data-own]').forEach(btn => btn.addEventListener('click', () => {
+  const a = btn.dataset.own;
+  if (a === 'reset') { own = { s1: 'owned', s2: 'none' }; renderOwn(); setOwnMsg('جاهز. القيمة "hello" تملكها s1 الآن.'); return; }
+  if (a === 'move') {
+    if (own.s1 !== 'owned') return setOwnMsg('s1 ما عاد يملك القيمة. لا يمكن النقل منه.', true);
+    own.s2 = 'owned'; own.s1 = 'moved';
+    renderOwn(); return setOwnMsg('let s2 = s1; تم النقل. s2 صار المالك، و s1 صار غير صالح.');
+  }
+  if (a === 'clone') {
+    if (own.s1 !== 'owned') return setOwnMsg('s1 ما عاد صالح، ما فيه شي ينسخ.', true);
+    if (own.s2 === 'owned') return setOwnMsg('s2 مُعرّف من قبل.', true);
+    own.s2 = 'owned'; renderOwn(); return setOwnMsg('clone() نسخ البيانات. الآن s1 و s2 كلاهما يملك نسخة.');
+  }
+  if (a === 'use1') {
+    if (own.s1 === 'moved') return setOwnMsg('error[E0382]: borrow of moved value: `s1`', true);
+    return setOwnMsg('ok: prints "hello"');
+  }
+  if (a === 'use2') {
+    if (own.s2 !== 'owned') return setOwnMsg('error[E0425]: cannot find value `s2` in this scope', true);
+    return setOwnMsg('ok: prints "hello"');
+  }
+}));
+renderOwn();
+
+/* ---- 4: borrowing ---- */
+let borrows = []; // 'shared' | 'mut'
+function renderBorrows(msg, bad) {
+  const list = $('borrow-list');
+  list.textContent = '';
+  if (!borrows.length) {
+    const s = document.createElement('span'); s.className = 'note'; s.textContent = 'لا توجد استعارات نشطة.'; list.appendChild(s);
+  }
+  borrows.forEach(b => {
+    const c = document.createElement('span');
+    c.className = 'chip ' + (b === 'shared' ? 's' : 'm');
+    c.textContent = b === 'shared' ? '&v  (read)' : '&mut v  (write)';
+    list.appendChild(c);
+  });
+  const o = $('borrow-msg');
+  o.textContent = msg || (borrows.length ? 'مقبول حتى الآن.' : 'لا توجد استعارات نشطة.');
+  o.className = 'out' + (bad ? ' err' : '');
+}
+$('b-shared').addEventListener('click', () => {
+  if (borrows.includes('mut')) return renderBorrows('error[E0502]: cannot borrow `v` as immutable because it is also borrowed as mutable', true);
+  borrows.push('shared'); renderBorrows();
+});
+$('b-mut').addEventListener('click', () => {
+  if (borrows.includes('mut')) return renderBorrows('error[E0499]: cannot borrow `v` as mutable more than once at a time', true);
+  if (borrows.length) return renderBorrows('error[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable', true);
+  borrows.push('mut'); renderBorrows();
+});
+$('b-clear').addEventListener('click', () => { borrows = []; renderBorrows('تم المسح.'); });
+renderBorrows();
+
+/* ---- 5: enum / match ---- */
+const f = n => Number.isInteger(n) ? n + '.0' : String(n);
+function renderShape() {
+  const kind = document.querySelector('input[name=kind]:checked').value;
+  const a = Number($('sa').value) || 0, b = Number($('sb').value) || 0;
+  $('shape-b-wrap').style.display = kind === 'rect' ? '' : 'none';
+  let area, call;
+  if (kind === 'circle') { area = Math.PI * a * a; call = 'let s = Shape::Circle(' + f(a) + ');'; }
+  else { area = a * b; call = 'let s = Shape::Rect { w: ' + f(a) + ', h: ' + f(b) + ' };'; }
+  $('shape-call').textContent = call + '\nlet a = area(&s);\nprintln!("{a:.2}");';
+  $('shape-out').textContent = 'area = ' + area.toFixed(2);
+}
+document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', renderShape));
+$('sa').addEventListener('input', renderShape);
+$('sb').addEventListener('input', renderShape);
+renderShape();
+
+/* ---- 6: parse ---- */
+function renderParse() {
+  const s = $('txt').value;
+  let ok, val, msg;
+  if (s === '') { ok = false; msg = 'cannot parse integer from empty string'; }
+  else if (/^[+-]?\d+$/.test(s)) { ok = true; val = parseInt(s, 10); }
+  else { ok = false; msg = 'invalid digit found in string'; }
+  $('p-code').textContent =
+    'match "' + s + '".parse::<i32>() {\n' +
+    (ok ? '    Ok(n)  => println!("الرقم: {n}"),\n' : '    Err(e) => println!("خطأ: {e}"),\n') +
+    '}';
+  const o = $('p-out');
+  if (ok) { o.className = 'out'; o.textContent = 'Ok(' + val + ')  →  الرقم: ' + val; }
+  else { o.className = 'out err'; o.textContent = 'Err("' + msg + '")  →  خطأ: ' + msg; }
+}
+$('txt').addEventListener('input', renderParse);
+document.querySelectorAll('[data-txt]').forEach(b => b.addEventListener('click', () => { $('txt').value = b.dataset.txt; renderParse(); }));
+renderParse();
+
+/* ---- 7: iterators ---- */
+function renderIter() {
+  const useF = $('f').checked, useM = $('m').checked, useT = $('t').checked;
+  let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  const lines = ['let result: Vec<i32> = (1..=10)'];
+  if (useF) { arr = arr.filter(x => x % 2 === 0); lines.push('    .filter(|x| x % 2 == 0)'); }
+  if (useM) { arr = arr.map(x => x * x); lines.push('    .map(|x| x * x)'); }
+  if (useT) { arr = arr.slice(0, 3); lines.push('    .take(3)'); }
+  lines.push('    .collect();');
+  lines.push('// result = ' + '[' + arr.join(', ') + ']');
+  $('it-code').textContent = lines.join('\n');
+  $('it-out').textContent = '[' + arr.join(', ') + ']';
+}
+['f', 'm', 't'].forEach(id => $(id).addEventListener('change', renderIter));
+renderIter();
+
+/* ---- 8: traits ---- */
+document.querySelectorAll('[data-talk]').forEach(b => b.addEventListener('click', () => {
+  const o = $('tr-out'), k = b.dataset.talk;
+  if (k === 'i32') { o.className = 'out err'; o.textContent = 'error[E0277]: the trait bound `i32: Speak` is not satisfied'; return; }
+  o.className = 'out';
+  o.textContent = k === 'dog' ? 'Woof' : 'Meow';
+}));
+
+/* ---- 9: lifetimes ---- */
+document.querySelectorAll('[data-life]').forEach(b => b.addEventListener('click', () => {
+  const o = $('life-out'), k = b.dataset.life;
+  if (k === 'inside') { o.className = 'out'; o.textContent = 'ok: "long string" is printed while s2 is still alive'; }
+  else if (k === 'after') { o.className = 'out err'; o.textContent = 'error[E0597]: `s2` does not live long enough'; }
+  else { o.className = 'out err'; o.textContent = 'error[E0106]: missing lifetime specifier\n  fn dangle() -> &String'; }
+}));
+
+/* ---- 10: threads ---- */
+function renderThreads() {
+  const n = Math.min(8, Math.max(1, Number($('th-n').value) || 1));
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  const ptr = mode === 'arc' ? 'Arc' : 'Rc';
+  $('th-code').textContent =
+    'let counter = ' + ptr + '::new(Mutex::new(0));\n' +
+    'for _ in 0..' + n + ' {\n' +
+    '    let c = ' + ptr + '::clone(&counter);\n' +
+    '    thread::spawn(move || { *c.lock().unwrap() += 1; });\n' +
+    '}';
+  const o = $('th-out');
+  if (mode === 'arc') { o.className = 'out'; o.textContent = 'Result: ' + n + '   (بعد join() على كل thread)'; }
+  else { o.className = 'out err'; o.textContent = 'error[E0277]: `Rc<Mutex<i32>>` cannot be sent between threads safely'; }
+}
+document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', renderThreads));
+$('th-n').addEventListener('input', renderThreads);
+renderThreads();
+
+/* ---- 11: quiz ---- */
+const QUIZ = [
+  { q: 'أي كلمة تجعل المتغير قابلاً للتعديل؟', o: ['let', 'mut', 'var', 'const'], a: 1 },
+  { q: 'بعد let s2 = s1; إذا كان s1 من نوع String، ماذا يحدث؟', o: ['الاثنين يبقون صالحين', 'ملكية s1 انتقلت إلى s2 وs1 صار غير صالح', 'يتم نسخ الذاكرة تلقائياً', 'البرنامج ينهار وقت التشغيل'], a: 1 },
+  { q: 'كم عدد &mut المسموح به في نفس الوقت لنفس القيمة؟', o: ['بلا حد', 'واحد، ولا يجتمع معه & للقراءة', 'اثنان', 'صفر'], a: 1 },
+  { q: 'match لازم يكون:', o: ['يغطي جميع الحالات (exhaustive)', 'فيه حالة واحدة فقط', 'يبدأ بـ else', 'يستخدم Option فقط'], a: 0 },
+  { q: 'عامل ? يُستخدم داخل:', o: ['أي دالة', 'دالة ترجع Result أو Option', 'حلقة for فقط', 'الدالة main فقط'], a: 1 },
+  { q: 'ماذا يعني الرمز \'a في fn longest<\'a>؟', o: ['اسم متغير', 'عمر (lifetime) يربط أعمار المراجع ببعضها', 'نوع رقمي', 'تعليق في الكود'], a: 1 },
+  { q: 'لماذا نستخدم Arc<Mutex<T>> مع threads؟', o: ['لتسريع الحساب', 'لمشاركة قيمة بين threads بأمان مع التعديل', 'لتجنب استخدام move', 'لتحويل النص إلى رقم'], a: 1 }
+];
+const quizEl = $('quiz');
+QUIZ.forEach((item, i) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'quiz-q';
+  const q = document.createElement('div'); q.style.fontWeight = '700'; q.textContent = (i + 1) + '. ' + item.q;
+  wrap.appendChild(q);
+  const opts = document.createElement('div'); opts.className = 'opts';
+  item.o.forEach((text, j) => {
+    const lab = document.createElement('label');
+    const r = document.createElement('input'); r.type = 'radio'; r.name = 'q' + i; r.value = j;
+    lab.appendChild(r); lab.appendChild(document.createTextNode(' ' + text));
+    opts.appendChild(lab);
+  });
+  wrap.appendChild(opts);
+  quizEl.appendChild(wrap);
+});
+$('check').addEventListener('click', () => {
+  let score = 0;
+  QUIZ.forEach((item, i) => {
+    const sel = document.querySelector('input[name=q' + i + ']:checked');
+    if (sel && Number(sel.value) === item.a) score++;
+  });
+  $('quiz-res').textContent = 'النتيجة: ' + score + ' من ' + QUIZ.length + (score === QUIZ.length ? ' — ممتاز!' : ' — راجع الأقسام وحاول مرة ثانية.');
+});
+</script>
+<a class="unwind" href="https://cupcoding.com/unwind" target="_blank" rel="noopener" aria-label="Stressed or bored? Take a break" title="Stressed or bored? Take a break"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1 1 1 1 2M12 3c0 1 1 1 1 2"/></svg><span>Need a break?</span></a>
+</body>
+</html>

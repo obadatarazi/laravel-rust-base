@@ -39,7 +39,7 @@ fn website(route: &mut Router) {
 
 mod admin {
     use laravel::auth::Authenticate;
-    use laravel::http::middleware::Throttle;
+    use laravel::http::middleware::{LimitUploads, Throttle};
     use laravel::prelude::*;
     use laravel::routing::{Action, resource};
 
@@ -159,8 +159,8 @@ mod admin {
 
         resource!(examples)
             .middleware_for([Action::Index, Action::Show], can(Ability::Show))
-            .middleware_for([Action::Store], can(Ability::Create))
-            .middleware_for([Action::Update], can(Ability::Update))
+            .middleware_for([Action::Store], (can(Ability::Create), LimitUploads::megabytes(16)))
+            .middleware_for([Action::Update], (can(Ability::Update), LimitUploads::megabytes(16)))
             .middleware_for([Action::Destroy], can(Ability::Delete));
     }
 }

@@ -51,12 +51,16 @@
         "translation_locale": "حقل :attribute يحتوي على لغة غير مدعومة. استخدم: :values.",
         "object": "يجب أن يكون حقل :attribute كائناً.",
         "email": "حقل :attribute يجب أن يكون بريدًا إلكترونيًا صالحًا.",
-        "password": "يجب أن تتكون كلمة المرور من 12 حرفاً على الأقل."
+        "password": "يجب أن تتكون كلمة المرور من 12 حرفاً على الأقل.",
+        "image": "يجب أن يكون حقل :attribute صورة.",
+        "max_kilobytes": "يجب ألا يزيد حقل :attribute عن :max كيلوبايت."
     },
     "attributes": {
         "title": "العنوان",
         "description": "الوصف",
         "publish": "النشر",
+        "image": "الصورة",
+        "remove_image": "إزالة الصورة",
         "translations": "الترجمات",
         "ids": "المعرّفات",
         "email": "البريد الإلكتروني",

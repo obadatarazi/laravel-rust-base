@@ -63,7 +63,8 @@ pub struct Api {
     pub errors: ErrorPolicy,
     /// The router answers `HEAD` on every `GET` route, so document a `head` operation for each.
     pub get_answers_head: bool,
-    /// Bodies marked [`Body::form`] are also documented as `application/x-www-form-urlencoded`.
+    /// Bodies marked `form` are also documented as `application/x-www-form-urlencoded`.
+    /// Bodies marked `multipart` are also documented as `multipart/form-data`.
     pub form_bodies: bool,
     /// Appended to admin tag and operation descriptions (such as how admin access works).
     pub admin_note: String,
@@ -294,6 +295,10 @@ impl Api {
                 );
             }
 
+            if body.multipart {
+                content.insert("multipart/form-data".into(), json!({ "schema": schema_ref(body.name) }));
+            }
+
             object.insert("requestBody".into(), json!({ "required": true, "content": content }));
         }
 
@@ -499,6 +504,7 @@ fn kind_schema(kind: Kind) -> Value {
         Kind::String => json!({ "type": "string" }),
         Kind::Boolean => json!({ "type": "boolean" }),
         Kind::DateTime => json!({ "type": "string", "format": "date-time" }),
+        Kind::Binary => json!({ "type": "string", "format": "binary" }),
         Kind::Enum(values) => json!({ "type": "string", "enum": values }),
         Kind::ArrayOf(item) => json!({ "type": "array", "items": kind_schema(*item) }),
         Kind::Object => json!({ "type": "object" }),
@@ -513,7 +519,7 @@ fn kind_schema(kind: Kind) -> Value {
 
 fn example_value(kind: Kind, example: &str) -> Value {
     match kind {
-        Kind::String | Kind::DateTime | Kind::Enum(_) => json!(example),
+        Kind::String | Kind::DateTime | Kind::Binary | Kind::Enum(_) => json!(example),
         Kind::Nullable(inner) => example_value(*inner, example),
         _ => serde_json::from_str(example).unwrap_or_else(|_| json!(example)),
     }

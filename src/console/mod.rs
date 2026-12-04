@@ -1,5 +1,6 @@
 mod admin;
 mod inspire;
+mod install;
 mod openapi_generate;
 
 use laravel::schedule::{self, Schedule};

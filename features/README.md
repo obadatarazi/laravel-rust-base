@@ -6,10 +6,10 @@ One folder per feature. Each README says: what AromaCare does, what this base in
 | Feature | Status |
 | --- | --- |
 | [health](health/README.md) | Included |
-| [auth](auth/README.md) | Included: admin bearer tokens with refresh rotation, password reset, 2FA, logout everywhere, change password, role/user APIs, `admin:create`. Not an audited product |
+| [auth](auth/README.md) | Included: admin bearer tokens with refresh rotation, password reset, 2FA, logout everywhere, change password, role/user APIs, `install` / `admin:create`. Not an audited product |
 | [permissions](permissions/README.md) | Included, enforced: AromaCare permission names, roles, `SUPER_ADMIN` |
 | [translations](translations/README.md) | Included: `x-locale` / `Accept-Language`, `en` + `ar`, translated errors, validation and example content |
-| [uploads](uploads/README.md) | Not included |
+| [uploads](uploads/README.md) | Included: `actions::uploads` on the `public` disk; demo on `examples.image` |
 | [csv_export](csv_export/README.md) | Included |
 | [email_factories](email_factories/README.md) | Included (sent in-request, not queued) |
 | [query_filters](query_filters/README.md) | Included, plus the Options API (`GET /api/options/...`) that exposes filter types |

@@ -101,8 +101,9 @@ Rules for this base:
   have their code changed. The last active super admin cannot be demoted, deactivated, deleted,
   or stripped of `SUPER_ADMIN`. Do not
   call this audited or production-hardened. Never put a real password in the repo or seeders;
-  create admins with `laravel admin:create`. Tests may use the factory password only, and sign in
-  with `.acting_as(&app::testing::super_admin().await?)` or `admin_with(&[..])`.
+  create admins with `laravel install` (first time) or `laravel admin:create`. Tests may use the
+  factory password only, and sign in with `.acting_as(&app::testing::super_admin().await?)` or
+  `admin_with(&[..])`.
 - Languages (`features/translations/README.md`): `/api` follows the `x-locale` header (`en` or
   `ar`), then `Accept-Language`, then `en`. Every user-facing API message comes from
   `lang/en.json` + `lang/ar.json` (add each new key to both; `cargo test` checks). `x-locale` is a

@@ -16,3 +16,4 @@
 pub mod admin_auth;
 pub mod email;
 pub mod examples;
+pub mod uploads;

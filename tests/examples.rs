@@ -1,6 +1,8 @@
 use app::models::Example;
+use laravel::http::client::Attachment;
 use laravel::mail;
 use laravel::model::create;
+use laravel::storage;
 use laravel::testing::prelude::*;
 
 fn admin_app() -> Application {
@@ -198,4 +200,57 @@ async fn creating_an_example_emails_the_admin_when_configured(app: Application) 
         .assert_created();
 
     mail.assert_sent::<app::mail::ExampleCreated>();
+}
+
+#[laravel::test(app = admin_app)]
+async fn admins_can_upload_replace_and_remove_example_images(app: Application) -> laravel::Result<()> {
+    let admin = app::testing::super_admin().await.unwrap();
+
+    let created = app
+        .post("/api/admin/examples")
+        .acting_as(&admin)
+        .form([("title", "With Image"), ("publish", "true")])
+        .attach("image", Attachment::fake_image("cover.png", 32, 32))
+        .await;
+
+    created.assert_created();
+
+    let body = created.json();
+    let id = body["data"]["id"].as_i64().unwrap();
+    let path = body["data"]["imagePath"].as_str().unwrap().to_owned();
+    let url = body["data"]["imageUrl"].as_str().unwrap().to_owned();
+
+    assert!(path.starts_with("examples/"));
+    assert_eq!(url, format!("/storage/{path}"));
+    assert!(storage::disk("public")?.exists(&path).await?);
+
+    app.get("/api/examples")
+        .await
+        .assert_ok()
+        .assert_json_path("pagination.items.0.imageUrl", url.clone());
+
+    let replaced = app
+        .patch(format!("/api/admin/examples/{id}"))
+        .acting_as(&admin)
+        .form([("title", "With Image")])
+        .attach("image", Attachment::fake_image("next.png", 24, 24))
+        .await;
+
+    replaced.assert_ok();
+    let new_path = replaced.json()["data"]["imagePath"].as_str().unwrap().to_owned();
+    assert_ne!(new_path, path);
+    assert!(storage::disk("public")?.exists(&new_path).await?);
+    assert!(!storage::disk("public")?.exists(&path).await?);
+
+    app.patch(format!("/api/admin/examples/{id}"))
+        .acting_as(&admin)
+        .form([("removeImage", "true")])
+        .await
+        .assert_ok()
+        .assert_json_path("data.imagePath", json!(null))
+        .assert_json_path("data.imageUrl", json!(null));
+
+    assert!(!storage::disk("public")?.exists(&new_path).await?);
+
+    Ok(())
 }

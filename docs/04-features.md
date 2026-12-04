@@ -20,7 +20,7 @@ declared module, so a declared module with those attributes is active without re
 | CSV export | `api_base/csv.rs`, `*_exports.rs`, export route | remove route + module | `features/csv_export` |
 | Email factories | `contracts/`, `factories/email/`, `mail/`, `actions/email.rs` | leave `ADMIN_NOTIFICATION_EMAIL` empty, or remove the call in `actions::examples::create` | `features/email_factories` |
 | OpenAPI / Swagger | `src/http/docs/`, `/openapi.json` + `/docs` in `routes/web.rs`, `console/openapi_generate.rs` | remove the two routes (see README) | `features/openapi` |
-| Uploads | not included | – | `features/uploads` |
+| Uploads | `actions/uploads.rs`, example `image` / `image_path` | remove calls + `image` fields, then the module | `features/uploads` |
 | Translations | included (`en`, `ar`) | always on for `/api`; languages in `src/i18n/mod.rs` | `features/translations` |
 | Admin auth | bearer tokens: `http/guards.rs`, `actions/admin_auth.rs`, `handlers/api/admin/auth.rs`, `console/admin.rs`; web pages keep the scaffold session guard | see the README (removing it leaves the admin API open: remove that too) | `features/auth` |
 

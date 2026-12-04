@@ -420,11 +420,19 @@ fn bodies_are_documented_on_the_write_operations() {
 
     assert_eq!(
         keys(&body("/api/admin/examples", "post")),
-        set(&["application/json", "application/x-www-form-urlencoded"])
+        set(&[
+            "application/json",
+            "application/x-www-form-urlencoded",
+            "multipart/form-data",
+        ])
     );
     assert_eq!(
         keys(&body("/api/admin/examples/{example}", "patch")),
-        set(&["application/json", "application/x-www-form-urlencoded"])
+        set(&[
+            "application/json",
+            "application/x-www-form-urlencoded",
+            "multipart/form-data",
+        ])
     );
     assert_eq!(
         keys(&body("/api/admin/examples/bulk-delete", "post")),
@@ -435,14 +443,22 @@ fn bodies_are_documented_on_the_write_operations() {
     assert_eq!(store["required"], json!(["title"]));
     assert_eq!(
         keys(&store["properties"]),
-        set(&["title", "description", "publish", "translations"])
+        set(&["title", "description", "publish", "image", "translations"])
     );
+    assert_eq!(store["properties"]["image"]["format"], "binary");
 
     let update = &document["components"]["schemas"]["UpdateExampleRequest"];
     assert_eq!(update["required"], json!([]));
     assert_eq!(
         keys(&update["properties"]),
-        set(&["title", "description", "publish", "translations"])
+        set(&[
+            "title",
+            "description",
+            "publish",
+            "image",
+            "removeImage",
+            "translations"
+        ])
     );
 }
 

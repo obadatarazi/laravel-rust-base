@@ -3,9 +3,9 @@
 ## Local
 
 ```sh
-cp .env.example .env              # first time only; set APP_KEY with `laravel key:generate`
+cp .env.example .env              # first time only
 npm install                       # first time only
-laravel migrate
+laravel install                   # APP_KEY, migrate, first admin (no admin seeder)
 laravel dev                       # Rust server + Vite at http://127.0.0.1:8000
 ```
 
@@ -16,8 +16,9 @@ cargo run                         # 127.0.0.1:8000
 SERVER_PORT=8010 cargo run        # another port if 8000 is busy (e.g. another trial app)
 ```
 
-Admin API locally: `laravel admin:create --email you@example.com --name "You"` (asks for a
-password), set `ADMIN_API_ENABLED=true` in `.env`, restart, then `POST /api/admin/auth/login`.
+Admin API locally: `laravel install` (or `laravel admin:create --email you@example.com --name "You"`)
+asks for a password and can set `ADMIN_API_ENABLED=true` in `.env`; restart after changing
+`.env`, then `POST /api/admin/auth/login`.
 
 Reset the database: `laravel migrate:fresh`. SQLite file: `storage/app/database.sqlite`
 (git-ignored).

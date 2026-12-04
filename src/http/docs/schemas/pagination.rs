@@ -47,4 +47,5 @@ pub const BULK_DELETE: Body = Body {
     }],
     // A form works too, but only with `ids[]=1&ids[]=2`, which OpenAPI can't describe; JSON only.
     form: false,
+    multipart: false,
 };

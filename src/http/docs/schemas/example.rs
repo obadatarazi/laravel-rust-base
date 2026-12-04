@@ -18,12 +18,19 @@ const fn field(name: &'static str, kind: Kind, example: &'static str, only: Opti
 /// Mirrors `crate::http::resources::ExampleResource` (admin).
 pub const EXAMPLE: Schema = Schema {
     name: "Example",
-    description: "An example as the admin API returns it. `title`/`description` are the default language (en); Details adds `translations` (every other language), whatever `x-locale` says.",
+    description: "An example as the admin API returns it. `title`/`description` are the default language (en); Details adds `translations` (every other language), whatever `x-locale` says. Optional `imagePath` / `imageUrl` come from the `public` disk.",
     properties: &[
         field("id", Kind::Integer, "1", ALWAYS),
         field("title", Kind::String, "First example", ALWAYS),
         field("slug", Kind::String, "first-example", ALWAYS),
         field("publish", Kind::Boolean, "true", ALWAYS),
+        field("imagePath", Kind::Nullable(&Kind::String), "examples/abc.png", ALWAYS),
+        field(
+            "imageUrl",
+            Kind::Nullable(&Kind::String),
+            "/storage/examples/abc.png",
+            ALWAYS,
+        ),
         field("description", Kind::Nullable(&Kind::String), "Longer text", DETAILS),
         field("translations", Kind::Object, TRANSLATIONS_EXAMPLE, DETAILS),
         field("createdAt", Kind::DateTime, "2026-12-02T13:00:00Z", ALWAYS),
@@ -43,6 +50,12 @@ pub const WEBSITE_EXAMPLE: Schema = Schema {
         field("title", Kind::String, "مثال أول", ALWAYS),
         field("slug", Kind::String, "first-example", ALWAYS),
         field("locale", Kind::Enum(Locale::CODES), "ar", ALWAYS),
+        field(
+            "imageUrl",
+            Kind::Nullable(&Kind::String),
+            "/storage/examples/abc.png",
+            ALWAYS,
+        ),
         field("description", Kind::Nullable(&Kind::String), "Longer text", DETAILS),
         // Website lists carry timestamps; website details don't.
         field("createdAt", Kind::DateTime, "2026-12-02T13:00:00Z", LIST),
@@ -53,7 +66,7 @@ pub const WEBSITE_EXAMPLE: Schema = Schema {
 /// Mirrors `crate::http::requests::admin::StoreExampleRequest`.
 pub const STORE_EXAMPLE: Body = Body {
     name: "StoreExampleRequest",
-    description: "Create an example. The slug is made from the title. Unknown fields are ignored (not rejected).",
+    description: "Create an example. The slug is made from the title. Send JSON without a file, or multipart/form-data when uploading `image`. Unknown fields are ignored (not rejected).",
     fields: &[
         Field {
             name: "title",
@@ -77,6 +90,13 @@ pub const STORE_EXAMPLE: Body = Body {
             example: "true",
         },
         Field {
+            name: "image",
+            kind: Kind::Binary,
+            required: false,
+            rules: "image (jpeg/png/gif/bmp/webp), max 2048 KB; use multipart/form-data",
+            example: "cover.png",
+        },
+        Field {
             name: "translations",
             kind: Kind::Object,
             required: false,
@@ -85,12 +105,13 @@ pub const STORE_EXAMPLE: Body = Body {
         },
     ],
     form: true,
+    multipart: true,
 };
 
 /// Mirrors `crate::http::requests::admin::UpdateExampleRequest`. Fields left out keep their value.
 pub const UPDATE_EXAMPLE: Body = Body {
     name: "UpdateExampleRequest",
-    description: "Change an example. Send only the fields to change; a new title also changes the slug. Unknown fields are ignored (not rejected).",
+    description: "Change an example. Send only the fields to change; a new title also changes the slug. Use multipart/form-data when uploading `image`. Unknown fields are ignored (not rejected).",
     fields: &[
         Field {
             name: "title",
@@ -114,6 +135,20 @@ pub const UPDATE_EXAMPLE: Body = Body {
             example: "false",
         },
         Field {
+            name: "image",
+            kind: Kind::Binary,
+            required: false,
+            rules: "image (jpeg/png/gif/bmp/webp), max 2048 KB; replaces the current file",
+            example: "cover.png",
+        },
+        Field {
+            name: "removeImage",
+            kind: Kind::Boolean,
+            required: false,
+            rules: "boolean; clears the image when true and no new `image` is sent",
+            example: "true",
+        },
+        Field {
             name: "translations",
             kind: Kind::Object,
             required: false,
@@ -122,4 +157,5 @@ pub const UPDATE_EXAMPLE: Body = Body {
         },
     ],
     form: true,
+    multipart: true,
 };

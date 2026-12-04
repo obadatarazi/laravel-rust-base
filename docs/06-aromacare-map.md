@@ -27,7 +27,7 @@ What each AromaCare class or idea became, and why.
 | `BaseService` | no generic base; per-resource `actions/<things>.rs` | Laravel for Rust 0.1.x documents no trait covering every model, so a generic CRUD service would rely on internals. The generic parts live in `api_base` and `query_filter`. |
 | `BaseService::MAX_PAGE_LIMIT`, `resolveLimit` | `query_filter::MAX_PAGE_LIMIT`, `QueryFilter::limit()` | |
 | `BaseService::$withRelations / $listRelations / $listCounts` | `.with(...)` / `.with_count(...)` inside the action's query | See the relationships guide. |
-| `BaseService::$keyFileMaps` + `UploadFileService` | not included | `features/uploads`. |
+| `BaseService::$keyFileMaps` + `UploadFileService` | `actions::uploads` + example `image` | `features/uploads`. |
 | `CustomFormRequest` (camelCase → snake, publish → bool, reject unknown fields) | `#[serde(rename_all = "camelCase")]`, `bool` fields, fill structs | Unknown fields are **ignored**, not rejected: a fill struct only writes declared fields, so they cannot reach the database. Rejecting them is not documented. |
 | `TranslationFormRequest` | `translations: BTreeMap<String, …Input>` with `allowed_keys("ar")` | `features/translations`. Base columns stay the default language (`en`). |
 | `SetLocale` middleware (`X-Locale`, `en`/`ar`) | `set_locale` on the `api` group + `src/i18n` | Same header and languages; also reads `Accept-Language` when `x-locale` is absent, and answers `Content-Language`. |
@@ -51,7 +51,7 @@ What each AromaCare class or idea became, and why.
 | Passport `auth:api`, `createToken`, refresh tokens | `RequestGuard` + `personal_access_tokens` (SHA-256 access tokens) and hashed rotatable refresh tokens; no Passport | Laravel for Rust 0.1.4 documents request guards, not Passport/Sanctum. Refresh with `POST /api/admin/auth/refresh`. |
 | `AdminAuthController::login` (401 bad credentials, 403 `only_admin`) | `POST /api/admin/auth/login` (same statuses, translated) | Plus a failed-login throttle (rate-limiting.md). |
 | spatie `HasRoles`, `permission:` middleware | `User::roles` (`belongs_to_many`), `ensure_permission` + `AdminPolicy` | No role management endpoints yet. |
-| `AdminUserSeeder` (`admin@…` / `password`) | `laravel admin:create` | No default admin and no password in the repo. |
+| `AdminUserSeeder` (`admin@…` / `password`) | `laravel install` / `laravel admin:create` | No default admin and no password in the repo. |
 
 ## Left out on purpose (AromaCare product domain)
 

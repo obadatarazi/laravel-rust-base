@@ -17,6 +17,8 @@ pub struct Example {
     pub title: String,
     pub slug: String,
     pub description: Option<String>,
+    /// Relative path on the `public` disk (`actions::uploads`), or none.
+    pub image_path: Option<String>,
     #[default]
     pub publish: bool,
     pub created_at: Timestamp,

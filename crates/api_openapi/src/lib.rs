@@ -22,6 +22,8 @@ pub enum Kind {
     String,
     Boolean,
     DateTime,
+    /// An uploaded file (`string` + `format: binary` in OpenAPI).
+    Binary,
     /// One of the listed strings.
     Enum(&'static [&'static str]),
     /// May also be `null`.
@@ -158,6 +160,8 @@ pub struct Body {
     pub fields: &'static [Field],
     /// Also accepted as `application/x-www-form-urlencoded` (when the [`Api`] allows forms).
     pub form: bool,
+    /// Also accepted as `multipart/form-data` (file uploads).
+    pub multipart: bool,
 }
 
 /// Every OpenAPI 3 path-item method.

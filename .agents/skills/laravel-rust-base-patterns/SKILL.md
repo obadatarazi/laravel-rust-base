@@ -58,8 +58,8 @@ ones; if they ever disagree, prefer `AGENTS.md` and the docs listed above.
   admin user is authorized only, not public sign-up.
 - `SUPER_ADMIN` and protected roles cannot be deleted or have their code changed. The last
   active super admin cannot be demoted, deactivated, deleted, or stripped of `SUPER_ADMIN`.
-- Never put a real password in the repo or seeders. Create admins with `laravel admin:create`.
-  Tests may use the factory password only.
+- Never put a real password in the repo or seeders. Create the first admin with
+  `laravel install` (or later `laravel admin:create`). Tests may use the factory password only.
 
 ## Languages
 

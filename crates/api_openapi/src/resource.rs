@@ -249,6 +249,7 @@ mod tests {
         description: "",
         fields: &[],
         form: true,
+        multipart: false,
     };
 
     #[test]

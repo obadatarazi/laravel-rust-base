@@ -22,7 +22,8 @@ laravel-rust-base/
 │   │   ├── 2026_12_02_000001_create_example_translations_table.rs ★
 │   │   ├── 2026_12_02_000002_add_admin_columns_to_users_table.rs ★   is_admin, active
 │   │   ├── 2026_12_02_000003_create_roles_tables.rs ★                roles, role_permissions, role_user
-│   │   └── 2026_12_02_000004_create_personal_access_tokens_table.rs ★ bearer token hashes
+│   │   ├── 2026_12_02_000004_create_personal_access_tokens_table.rs ★ bearer token hashes
+│   │   └── 2026_12_04_000001_add_image_path_to_examples_table.rs ★    optional cover image
 │   └── seeders/
 │       ├── mod.rs                default seeder (+ ★ calls `examples`)
 │       └── examples.rs ★         bilingual demo examples, safe to re-run (`laravel db:seed examples`)
@@ -43,11 +44,12 @@ laravel-rust-base/
 │   │   ├── mod.rs
 │   │   ├── admin_auth.rs         AuthService: login, tokens, has_permission, make_super_admin
 │   │   ├── email.rs              EmailService::send via a factory
-│   │   └── examples.rs           ExampleService (find_all_paginated, find_all_published,
-│   │                             create, update, delete, bulk_delete, export)
+│   │   ├── examples.rs           ExampleService (find_all_paginated, find_all_published,
+│   │   │                         create, update, delete, bulk_delete, export, image)
+│   │   └── uploads.rs            public-disk store / replace / delete (demo on examples)
 │   ├── config/
 │   │   └── services.rs ★         + AdminApi, Notifications sections
-│   ├── console/                scaffold + ★ admin.rs (admin:create, admin:prune-tokens), openapi_generate.rs
+│   ├── console/                scaffold + ★ admin.rs / install.rs (install, admin:create, admin:prune-tokens), openapi_generate.rs
 │   ├── events/, listeners/     scaffold
 │   ├── constant/ ★               AromaCare app/Constant
 │   │   ├── serialized_group.rs   SerializedGroup::List|Details
@@ -167,7 +169,7 @@ laravel-rust-base/
 | `config/auth.php` `api` guard (Passport) | `src/http/guards.rs` (`RequestGuard`) + `Authenticate::via` |
 | `AdminAuthController`, `AuthService` (login/logout/me) | `src/http/handlers/api/admin/auth.rs`, `src/actions/admin_auth.rs` |
 | spatie `permission:` middleware, roles tables | `ensure_permission` + `src/policies/admin.rs`; `roles`, `role_permissions`, `role_user` |
-| `AdminUserSeeder` (seeded password) | `laravel admin:create` (asks for the password; nothing in the repo) |
+| `AdminUserSeeder` (seeded password) | `laravel install` / `laravel admin:create` (asks for the password; nothing in the repo) |
 | `app/Enum/*` | model enums next to their model; shared ones in `src/support/` when needed |
 | `app/Exceptions/Handler.php` | `src/exceptions/mod.rs` |
 | `app/Exceptions/Custom/*` | `#[derive(thiserror::Error, Status)]` types near their use, or `src/support/` |

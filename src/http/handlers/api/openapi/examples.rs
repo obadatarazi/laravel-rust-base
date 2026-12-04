@@ -53,8 +53,8 @@ pub fn module() -> api_openapi::Module {
                 .update(&UPDATE_EXAMPLE)
                 .permissions(admin_permission)
                 .note(Action::Index, "Published and drafts. Default-language fields. Query filters (including `publish`) are under Parameters; types come from `GET /api/admin/options/examples`. `search` also matches translations. Example: `/api/admin/examples?page=1&limit=10&sort=id&direction=desc&search=hello&publish=true`.")
-                .note(Action::Store, "Saves `translations` in the same transaction. Emails `ADMIN_NOTIFICATION_EMAIL` when it is set. Validation messages follow `x-locale`.")
-                .note(Action::Update, "Validation messages follow `x-locale`."),
+                .note(Action::Store, "Saves `translations` in the same transaction. Optional `image` (multipart) is stored on the `public` disk under `examples/`. Emails `ADMIN_NOTIFICATION_EMAIL` when it is set. Validation messages follow `x-locale`.")
+                .note(Action::Update, "Optional `image` replaces the cover; `removeImage: true` clears it. Validation messages follow `x-locale`."),
         )
         .operation(
             Operation::get(

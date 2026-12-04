@@ -16,7 +16,7 @@ the way Laravel for Rust expects.
 | --- | --- |
 | Learning / shipping a new Laravel-for-Rust API with a known pattern | Dropping this binary onto a public server as-is |
 | Copying the `examples` resource end to end | Treating admin auth as audited / production-hardened |
-| Generated OpenAPI, `en`/`ar`, admin permissions | Uploads (not included) |
+| Generated OpenAPI, `en`/`ar`, admin permissions, uploads on `public` disk | Image processing / private-disk temporary URLs (not included) |
 
 It contains **no AromaCare product code**. One example resource, `examples`, runs through every
 layer so you can see the pattern working and copy it. It speaks **English and Arabic**: send
@@ -44,18 +44,21 @@ Then, from the project folder:
 
 ```sh
 cp .env.example .env
-laravel key:generate
 npm install
-laravel migrate
+laravel install            # APP_KEY, migrate, first admin email/password (no admin seeder)
 laravel db:seed examples   # optional: two published demo examples, English + Arabic
 laravel dev
 ```
 
+`laravel install` asks to generate `APP_KEY` when it is empty, runs migrations, can turn on
+`ADMIN_API_ENABLED`, then prompts for the first super admin (email, name, password). Nothing is
+seeded with a password. Prefer this on a fresh clone over running `key:generate`, `migrate`, and
+`admin:create` by hand.
+
 Already had an older copy? Run `laravel migrate` again after pulling: new migrations (such as
 `example_translations`, roles and tokens) are not applied by themselves.
 
-To use the admin API, create your own admin (asks for a password; nothing is stored in the repo),
-then set `ADMIN_API_ENABLED=true` in `.env` and restart:
+To add another admin later (or if you skipped the install prompt):
 
 ```sh
 laravel admin:create --email you@example.com --name "Your Name"
@@ -74,7 +77,8 @@ SERVER_PORT=8010 cargo run
 Then open [http://127.0.0.1:8010/docs](http://127.0.0.1:8010/docs).
 
 `.env` is gitignored on purpose. Never commit it. Never put a real password in `.env.example`,
-a seeder, or the README; admins are created with `laravel admin:create`.
+a seeder, or the README; the first admin comes from `laravel install` (or later
+`laravel admin:create`).
 
 ## Filters and the Options API
 

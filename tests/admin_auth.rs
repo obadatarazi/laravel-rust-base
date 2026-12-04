@@ -370,6 +370,29 @@ async fn admin_create_makes_a_super_admin_without_a_password_in_the_repo(app: Ap
 }
 
 #[laravel::test]
+async fn install_creates_the_first_admin_without_touching_dotenv(app: Application) -> laravel::Result<()> {
+    app.command_args([
+        "install",
+        "--email",
+        "Install@Example.com",
+        "--name",
+        "Installer",
+        "--skip-env",
+        "--skip-migrate",
+    ])
+    .expects_password("Password (at least 12 characters)", "a-long-local-secret")
+    .expects_password("Repeat the password", "a-long-local-secret")
+    .await
+    .assert_successful();
+
+    let user = User::first_where(User::email.eq("install@example.com")).await?.unwrap();
+    assert!(user.is_admin && user.active);
+    assert!(laravel::hash::check("a-long-local-secret", &user.password).await);
+
+    Ok(())
+}
+
+#[laravel::test]
 async fn expired_tokens_are_pruned(app: Application) -> laravel::Result<()> {
     let admin = app::testing::super_admin().await?;
     admin_auth::issue_token(&admin, 60).await?;

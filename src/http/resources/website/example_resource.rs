@@ -1,6 +1,7 @@
 use laravel::time::Timestamp;
 use serde::Serialize;
 
+use crate::actions::uploads;
 use crate::constant::SerializedGroup;
 use crate::http::api_base::ApiResource;
 use crate::i18n::{self, Locale};
@@ -18,6 +19,7 @@ pub struct ExampleResource {
     pub title: String,
     pub slug: String,
     pub locale: Locale,
+    pub image_url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<Option<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -36,6 +38,7 @@ impl ApiResource<Example> for ExampleResource {
             title: title.to_owned(),
             slug: example.slug.clone(),
             locale,
+            image_url: uploads::public_url(example.image_path.as_deref()),
             description: group.is_details().then(|| description.map(str::to_owned)),
             created_at: list.then_some(example.created_at),
             updated_at: list.then_some(example.updated_at),

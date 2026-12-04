@@ -3,6 +3,7 @@ use std::collections::BTreeMap;
 use laravel::time::Timestamp;
 use serde::Serialize;
 
+use crate::actions::uploads;
 use crate::constant::SerializedGroup;
 use crate::http::api_base::ApiResource;
 use crate::models::Example;
@@ -18,6 +19,8 @@ pub struct ExampleResource {
     pub title: String,
     pub slug: String,
     pub publish: bool,
+    pub image_path: Option<String>,
+    pub image_url: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub description: Option<Option<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -62,6 +65,8 @@ impl ApiResource<Example> for ExampleResource {
             title: example.title.clone(),
             slug: example.slug.clone(),
             publish: example.publish,
+            image_path: example.image_path.clone(),
+            image_url: uploads::public_url(example.image_path.as_deref()),
             description: details.then(|| example.description.clone()),
             translations,
             created_at: example.created_at,
